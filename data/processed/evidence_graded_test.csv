@@ -1,0 +1,353 @@
+﻿case_id,faultLabel,pred_type,pred_time,pred_freq,pred_wave,confidence,entropy,grade_before,grade_after,evidence_conflict,evidence
+339,AB,AB,AB,AB,AB,0.9071,0.4651,yellow,yellow,False,三域一致：AB
+343,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+347,AB,AB,AB,AB,AB,0.5407,1.4434,yellow,yellow,False,三域一致：AB
+351,AB,AB,AB,AB,AB,0.5819,1.3779,yellow,yellow,False,三域一致：AB
+278,AB,AB,AB,AB,AB,0.9931,0.0474,green,green,False,三域一致：AB
+281,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+284,AB,AB,AB,AB,AB,0.9971,0.0218,green,green,False,三域一致：AB
+287,AB,AB,AB,AB,AB,0.9985,0.0135,green,green,False,三域一致：AB
+124,ABC,ABC,ABCG,ABCG,ABC,0.9721,0.1316,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+127,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+130,ABC,ABC,ABCG,ABCG,ABC,0.9837,0.086,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+133,ABC,ABC,ABC,ABC,ABC,0.975,0.1243,yellow,yellow,False,三域一致：ABC
+100,ABC,ABC,ABCG,ABCG,ABC,0.9864,0.0779,green,yellow,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+103,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+106,ABC,ABC,ABCG,ABCG,ABC,0.9787,0.1069,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+109,ABC,ABC,ABCG,ABCG,ABC,0.9593,0.1923,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+2,ABCG,ABCG,ABC,ABC,ABCG,0.9857,0.0884,green,yellow,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+5,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+8,ABCG,ABCG,ABC,ABC,ABCG,0.9447,0.2196,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+11,ABCG,ABCG,ABC,ABC,ABCG,0.9416,0.2337,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+37,ABCG,ABCG,ABCG,ABCG,ABCG,0.9911,0.0536,green,green,False,三域一致：ABCG
+40,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+43,ABCG,ABCG,ABCG,ABCG,ABCG,0.9834,0.0869,yellow,yellow,False,三域一致：ABCG
+46,ABCG,ABCG,ABCG,ABCG,ABCG,0.9579,0.1843,yellow,yellow,False,三域一致：ABCG
+200,ABG,ABG,ABG,ABG,ABG,0.9976,0.0203,green,green,False,三域一致：ABG
+203,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+206,ABG,ABG,ABG,ABG,ABG,0.9986,0.0118,green,green,False,三域一致：ABG
+209,ABG,ABG,ABG,ABG,ABG,0.9983,0.0157,green,green,False,三域一致：ABG
+176,ABG,ABG,ABG,ABG,ABG,0.9908,0.0684,green,green,False,三域一致：ABG
+179,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+182,ABG,ABG,ABG,ABG,ABG,0.9838,0.0888,yellow,yellow,False,三域一致：ABG
+185,ABG,ABG,ABG,ABG,ABG,0.9967,0.0261,green,green,False,三域一致：ABG
+490,AC,AC,AC,AC,AC,0.9974,0.0209,green,green,False,三域一致：AC
+493,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+496,AC,AC,AC,AC,AC,0.9977,0.0195,green,green,False,三域一致：AC
+499,AC,AC,AC,AC,AC,0.9979,0.0178,green,green,False,三域一致：AC
+466,AC,AC,AC,AC,AC,0.9973,0.0211,green,green,False,三域一致：AC
+469,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+472,AC,AC,AC,AC,AC,0.9976,0.0195,green,green,False,三域一致：AC
+475,AC,AC,AC,AC,AC,0.9981,0.0162,green,green,False,三域一致：AC
+365,ACG,ACG,ACG,ACG,ACG,0.9969,0.0254,green,green,False,三域一致：ACG
+368,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+371,ACG,ACG,ACG,ACG,ACG,0.9994,0.0063,green,green,False,三域一致：ACG
+374,ACG,ACG,ACG,ACG,ACG,0.9994,0.0061,green,green,False,三域一致：ACG
+412,ACG,ACG,ACG,ACG,ACG,0.9977,0.0203,green,green,False,三域一致：ACG
+415,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+418,ACG,ACG,ACG,ACG,ACG,0.9994,0.0057,green,green,False,三域一致：ACG
+421,ACG,ACG,ACG,ACG,ACG,0.9985,0.0142,green,green,False,三域一致：ACG
+553,AG,AG,AG,AG,AG,0.9985,0.0135,green,green,False,三域一致：AG
+556,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+559,AG,AG,AG,AG,AG,0.9988,0.0101,green,green,False,三域一致：AG
+562,AG,AG,AG,AG,AG,0.9969,0.0264,green,green,False,三域一致：AG
+564,AG,AG,AG,AG,AG,0.9987,0.0123,green,green,False,三域一致：AG
+567,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+570,AG,AG,AG,AG,AG,0.9987,0.0113,green,green,False,三域一致：AG
+573,AG,AG,AG,AG,AG,0.9984,0.0149,green,green,False,三域一致：AG
+764,BC,BC,BC,BC,BC,0.9992,0.0081,green,green,False,三域一致：BC
+767,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+770,BC,BC,BC,BC,BC,0.9768,0.1207,yellow,yellow,False,三域一致：BC
+773,BC,BC,BC,BC,BC,0.9971,0.0248,green,green,False,三域一致：BC
+717,BC,BC,BC,BC,BC,0.9984,0.0146,green,green,False,三域一致：BC
+720,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+723,BC,BC,BC,BC,BC,0.9808,0.1014,yellow,yellow,False,三域一致：BC
+726,BC,BC,BC,BC,BC,0.995,0.0382,green,green,False,三域一致：BC
+691,BCG,BCG,BCG,BCG,BCG,0.8323,0.6504,yellow,yellow,False,三域一致：BCG
+695,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+699,BCG,BCG,BCG,BCG,BCG,0.586,1.2002,yellow,yellow,False,三域一致：BCG
+703,BCG,BCG,BCG,BCG,BC,0.4792,1.4025,yellow,red,True,多域证据不一致：时域=BCG 频域=BCG 小波=BC
+640,BCG,BCG,BCG,BCG,BCG,0.9989,0.0109,green,green,False,三域一致：BCG
+643,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+646,BCG,BCG,BCG,BCG,BCG,0.9966,0.0243,green,green,False,三域一致：BCG
+649,BCG,BCG,BCG,BCG,BCG,0.9994,0.0061,green,green,False,三域一致：BCG
+865,BG,BG,BG,BG,BG,0.9988,0.0112,green,green,False,三域一致：BG
+869,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+873,BG,BG,BG,BG,BG,0.9993,0.0075,green,green,False,三域一致：BG
+877,BG,BG,BG,BG,BG,0.9989,0.0105,green,green,False,三域一致：BG
+817,BG,BG,BG,BG,BG,0.9996,0.0042,green,green,False,三域一致：BG
+820,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+823,BG,BG,BG,BG,BG,0.9997,0.0034,green,green,False,三域一致：BG
+826,BG,BG,BG,BG,BG,0.9995,0.0054,green,green,False,三域一致：BG
+930,CG,CG,CG,CG,CG,0.9991,0.0087,green,green,False,三域一致：CG
+933,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+936,CG,CG,CG,CG,CG,0.9993,0.0067,green,green,False,三域一致：CG
+939,CG,CG,CG,CG,CG,0.9995,0.0051,green,green,False,三域一致：CG
+916,CG,CG,CG,CG,CG,0.9992,0.0077,green,green,False,三域一致：CG
+919,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+922,CG,CG,CG,CG,CG,0.9993,0.0068,green,green,False,三域一致：CG
+925,CG,CG,CG,CG,CG,0.9997,0.0032,green,green,False,三域一致：CG
+1234,AB,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1237,AB,AB,AB,AB,AB,0.9733,0.1799,yellow,yellow,False,三域一致：AB
+1240,AB,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1243,AB,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1245,AB,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1248,AB,AB,AB,AB,AB,0.9902,0.0759,green,green,False,三域一致：AB
+1251,AB,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1254,AB,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1069,ABC,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1072,ABC,ABC,ABC,ABC,ABC,0.9926,0.0566,green,green,False,三域一致：ABC
+1075,ABC,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1078,ABC,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1104,ABC,CG,CG,CG,ABCG,0.3373,1.6562,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABCG
+1107,ABC,ABC,ABC,ABC,ABC,0.9951,0.0391,green,green,False,三域一致：ABC
+1110,ABC,ACG,ABCG,ABCG,ABCG,0.502,1.3712,yellow,yellow,False,三域一致：ACG
+1113,ABC,ABCG,BCG,AG,CG,0.3803,1.6159,yellow,red,True,多域证据不一致：时域=BCG 频域=AG 小波=CG
+1029,ABCG,ABC,CG,CG,ABC,0.6674,1.2751,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABC
+1032,ABCG,ABCG,ABCG,ABCG,ABCG,0.9961,0.0319,green,green,False,三域一致：ABCG
+1035,ABCG,ABC,ABCG,ABCG,ABC,0.5289,1.5213,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+1038,ABCG,ABC,AG,AG,ABC,0.7998,0.7789,yellow,red,True,多域证据不一致：时域=AG 频域=AG 小波=ABC
+982,ABCG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+985,ABCG,ABCG,ABC,ABC,ABCG,0.9798,0.1318,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+988,ABCG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+991,ABCG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1168,ABG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1171,ABG,ABG,ABG,ABG,ABG,0.9959,0.0329,green,green,False,三域一致：ABG
+1174,ABG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1177,ABG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1217,ABG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1221,ABG,ABG,ABG,ABG,ABG,0.9958,0.0337,green,green,False,三域一致：ABG
+1225,ABG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1229,ABG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1444,AC,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1447,AC,AC,AC,AC,AC,0.9921,0.0626,green,green,False,三域一致：AC
+1450,AC,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1453,AC,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1408,AC,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1411,AC,AC,ABG,AC,AC,0.8516,0.6997,yellow,red,True,多域证据不一致：时域=ABG 频域=AC 小波=AC
+1414,AC,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1417,AC,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1380,ACG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1383,ACG,ACG,ACG,ACG,ACG,0.9977,0.0206,green,green,False,三域一致：ACG
+1386,ACG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1389,ACG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1395,ACG,ABCG,CG,CG,ABCG,0.4803,1.5928,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABCG
+1399,ACG,ACG,ACG,ACG,ACG,0.6203,1.4218,yellow,yellow,False,三域一致：ACG
+1403,ACG,ABC,ABCG,ABCG,ABC,0.7271,0.7924,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+1407,ACG,ABCG,AG,AG,ABCG,0.3601,1.6001,yellow,red,True,多域证据不一致：时域=AG 频域=AG 小波=ABCG
+1496,AG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1499,AG,AG,AG,AG,AG,0.9693,0.1925,yellow,yellow,False,三域一致：AG
+1502,AG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1505,AG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1544,AG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1547,AG,AG,AG,AG,AG,0.9982,0.0155,green,green,False,三域一致：AG
+1550,AG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1553,AG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1733,BC,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1736,BC,BC,BC,BC,BC,0.996,0.0338,green,green,False,三域一致：BC
+1739,BC,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1742,BC,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1684,BC,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1687,BC,BC,BC,BC,BC,0.9836,0.116,yellow,yellow,False,三域一致：BC
+1690,BC,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1693,BC,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1658,BCG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1662,BCG,BCG,BCG,BCG,BCG,0.938,0.3585,yellow,yellow,False,三域一致：BCG
+1666,BCG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1670,BCG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1608,BCG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1611,BCG,BCG,BCG,BCG,BCG,0.9986,0.0137,green,green,False,三域一致：BCG
+1614,BCG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1617,BCG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1786,BG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1789,BG,BG,BG,BG,BG,0.9976,0.0208,green,green,False,三域一致：BG
+1792,BG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1795,BG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1796,BG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1799,BG,BG,BG,BG,BG,0.9975,0.0222,green,green,False,三域一致：BG
+1802,BG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1805,BG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+1920,CG,ABC,CG,CG,ABCG,0.5208,1.4778,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABCG
+1924,CG,CG,CG,CG,CG,0.9833,0.1161,yellow,yellow,False,三域一致：CG
+1928,CG,ABCG,ABCG,ABCG,ABCG,0.3031,1.659,yellow,yellow,False,三域一致：ABCG
+1932,CG,ABC,ABC,AG,ABC,0.4948,1.4948,yellow,red,True,多域证据不一致：时域=ABC 频域=AG 小波=ABC
+1860,CG,AC,CG,CG,ABG,0.1245,2.2878,yellow,red,True,多域证据不一致：时域=CG 频域=CG 小波=ABG
+1863,CG,CG,CG,CG,CG,0.9978,0.0203,green,green,False,三域一致：CG
+1866,CG,AC,ABCG,ABCG,ABG,0.1217,2.298,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABG
+1869,CG,AC,AG,AG,AG,0.1227,2.2933,yellow,yellow,False,三域一致：AC
+2260,AB,AB,AB,AB,AB,0.9676,0.1665,yellow,yellow,False,三域一致：AB
+2263,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2266,AB,AB,AB,AB,AB,0.9898,0.0685,green,green,False,三域一致：AB
+2269,AB,AB,AB,AB,AB,0.9868,0.0866,green,green,False,三域一致：AB
+2202,AB,AB,AB,AB,AB,0.9831,0.0926,yellow,yellow,False,三域一致：AB
+2205,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2208,AB,AB,AB,AB,AB,0.9576,0.2031,yellow,yellow,False,三域一致：AB
+2211,AB,AB,AB,AB,AB,0.9764,0.1368,yellow,yellow,False,三域一致：AB
+2024,ABC,ABCG,ABCG,ABCG,ABCG,0.8997,0.3562,yellow,yellow,False,三域一致：ABCG
+2027,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2030,ABC,ABCG,ABCG,ABCG,ABCG,0.984,0.1003,yellow,yellow,False,三域一致：ABCG
+2033,ABC,ABCG,ABCG,ABCG,ABCG,0.8096,0.5428,yellow,yellow,False,三域一致：ABCG
+2074,ABC,ABCG,ABCG,ABCG,ABCG,0.6786,0.6839,yellow,yellow,False,三域一致：ABCG
+2077,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2080,ABC,ABC,ABCG,ABCG,ABCG,0.8451,0.4486,yellow,yellow,False,三域一致：ABC
+2083,ABC,ABCG,ABCG,ABCG,ABCG,0.7417,0.6023,yellow,yellow,False,三域一致：ABCG
+1997,ABCG,ABC,ABC,ABC,ABC,0.5533,0.7726,yellow,yellow,False,三域一致：ABC
+2000,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2003,ABCG,ABCG,ABC,ABC,ABC,0.7756,0.5585,yellow,yellow,False,三域一致：ABCG
+2006,ABCG,ABC,ABC,ABC,ABC,0.551,0.7513,yellow,yellow,False,三域一致：ABC
+2009,ABCG,ABC,ABC,ABC,ABC,0.7156,0.7247,yellow,yellow,False,三域一致：ABC
+2013,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2017,ABCG,ABCG,ABC,ABC,ABC,0.587,0.7061,yellow,yellow,False,三域一致：ABCG
+2021,ABCG,ABC,ABC,ABC,ABC,0.6954,0.6899,yellow,yellow,False,三域一致：ABC
+2162,ABG,ABG,ABG,ABG,ABG,0.9719,0.1537,yellow,yellow,False,三域一致：ABG
+2165,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2168,ABG,ABG,ABG,ABG,ABG,0.9974,0.0205,green,green,False,三域一致：ABG
+2171,ABG,ABG,ABG,ABG,ABG,0.9931,0.0503,green,green,False,三域一致：ABG
+2126,ABG,ABG,ABG,ABG,ABG,0.9415,0.2338,yellow,yellow,False,三域一致：ABG
+2129,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2132,ABG,ABG,ABG,ABG,ABG,0.9929,0.0454,green,green,False,三域一致：ABG
+2135,ABG,ABG,ABG,ABG,ABG,0.9828,0.1045,yellow,yellow,False,三域一致：ABG
+2390,AC,AC,AC,AC,AC,0.9938,0.0415,green,green,False,三域一致：AC
+2393,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2396,AC,AC,AC,AC,AC,0.9963,0.0265,green,green,False,三域一致：AC
+2399,AC,AC,AC,AC,AC,0.995,0.038,green,green,False,三域一致：AC
+2414,AC,AC,AC,AC,AC,0.9956,0.0339,green,green,False,三域一致：AC
+2417,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2420,AC,AC,AC,AC,AC,0.9966,0.0248,green,green,False,三域一致：AC
+2423,AC,AC,AC,AC,AC,0.998,0.0179,green,green,False,三域一致：AC
+2314,ACG,ACG,ACG,ACG,ACG,0.9848,0.0905,green,green,False,三域一致：ACG
+2317,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2320,ACG,ACG,ACG,ACG,ACG,0.9976,0.0194,green,green,False,三域一致：ACG
+2323,ACG,ACG,ACG,ACG,ACG,0.9873,0.0785,green,green,False,三域一致：ACG
+2312,ACG,ACG,ACG,ACG,ACG,0.9735,0.1348,yellow,yellow,False,三域一致：ACG
+2315,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2318,ACG,ACG,ACG,ACG,ACG,0.9978,0.0182,green,green,False,三域一致：ACG
+2321,ACG,ACG,ACG,ACG,ACG,0.9769,0.1237,yellow,yellow,False,三域一致：ACG
+2478,AG,AG,AG,AG,AG,0.9972,0.0242,green,green,False,三域一致：AG
+2481,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2484,AG,AG,AG,AG,AG,0.9985,0.0131,green,green,False,三域一致：AG
+2487,AG,AG,AG,AG,AG,0.9946,0.0413,green,green,False,三域一致：AG
+2464,AG,AG,AG,AG,AG,0.9921,0.0602,green,green,False,三域一致：AG
+2467,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2470,AG,AG,AG,AG,AG,0.9959,0.0328,green,green,False,三域一致：AG
+2473,AG,AG,AG,AG,AG,0.9401,0.341,yellow,yellow,False,三域一致：AG
+2701,BC,BC,BC,BC,BC,0.9813,0.121,yellow,yellow,False,三域一致：BC
+2704,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2707,BC,BC,BC,BC,BC,0.9775,0.1189,yellow,yellow,False,三域一致：BC
+2710,BC,BC,BC,BC,BC,0.9908,0.0697,green,green,False,三域一致：BC
+2690,BC,BC,BC,BC,BC,0.9831,0.1102,yellow,yellow,False,三域一致：BC
+2693,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2696,BC,BC,BC,BC,BC,0.9775,0.1186,yellow,yellow,False,三域一致：BC
+2699,BC,BC,BC,BC,BC,0.9936,0.0505,green,green,False,三域一致：BC
+2624,BCG,BCG,BCG,BCG,BCG,0.97,0.1817,yellow,yellow,False,三域一致：BCG
+2628,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2632,BCG,BCG,BCG,BCG,BCG,0.9845,0.0889,yellow,yellow,False,三域一致：BCG
+2636,BCG,BCG,BCG,BCG,BCG,0.9932,0.0495,green,green,False,三域一致：BCG
+2554,BCG,BCG,BCG,BCG,BCG,0.8935,0.3645,yellow,yellow,False,三域一致：BCG
+2557,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2560,BCG,BCG,BCG,BCG,BCG,0.9705,0.145,yellow,yellow,False,三域一致：BCG
+2563,BCG,BCG,BCG,BCG,BCG,0.8695,0.4183,yellow,yellow,False,三域一致：BCG
+2742,BG,BG,BG,BG,BG,0.9952,0.0388,green,green,False,三域一致：BG
+2745,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2748,BG,BG,BG,BG,BG,0.9977,0.0195,green,green,False,三域一致：BG
+2751,BG,BG,BG,BG,BG,0.996,0.0321,green,green,False,三域一致：BG
+2801,BG,BG,BG,BG,BG,0.9905,0.072,green,green,False,三域一致：BG
+2805,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2809,BG,BG,BG,BG,BG,0.9965,0.0288,green,green,False,三域一致：BG
+2813,BG,BG,BG,BG,BG,0.9942,0.0425,green,green,False,三域一致：BG
+2866,CG,CG,CG,CG,CG,0.9961,0.0328,green,green,False,三域一致：CG
+2869,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2872,CG,CG,CG,CG,CG,0.9983,0.0147,green,green,False,三域一致：CG
+2875,CG,CG,CG,CG,CG,0.9971,0.0253,green,green,False,三域一致：CG
+2842,CG,CG,CG,CG,CG,0.9989,0.0105,green,green,False,三域一致：CG
+2845,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2848,CG,CG,CG,CG,CG,0.9985,0.0136,green,green,False,三域一致：CG
+2851,CG,CG,CG,CG,CG,0.9986,0.0134,green,green,False,三域一致：CG
+3182,AB,AB,AB,AB,AB,0.9995,0.0048,green,green,False,三域一致：AB
+3185,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3188,AB,AB,AB,AB,AB,0.9947,0.0381,green,green,False,三域一致：AB
+3191,AB,AB,AB,AB,AB,0.9975,0.0214,green,green,False,三域一致：AB
+3193,AB,AB,AB,AB,AB,0.9996,0.0043,green,green,False,三域一致：AB
+3196,AB,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3199,AB,AB,AB,AB,AB,0.9959,0.0302,green,green,False,三域一致：AB
+3202,AB,AB,AB,AB,AB,0.998,0.0179,green,green,False,三域一致：AB
+3064,ABC,ABC,ABC,ABC,ABC,0.9488,0.2176,yellow,yellow,False,三域一致：ABC
+3068,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3072,ABC,ABC,ABCG,ABCG,ABC,0.8673,0.4471,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+3076,ABC,ABC,ABC,ABCG,ABC,0.8905,0.5042,yellow,red,True,多域证据不一致：时域=ABC 频域=ABCG 小波=ABC
+3028,ABC,ABC,ABC,ABC,ABC,0.9729,0.1287,yellow,yellow,False,三域一致：ABC
+3031,ABC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3034,ABC,ABC,ABCG,ABCG,ABC,0.8961,0.3418,yellow,red,True,多域证据不一致：时域=ABCG 频域=ABCG 小波=ABC
+3037,ABC,ABC,ABCG,ABC,ABC,0.9923,0.0558,green,yellow,True,多域证据不一致：时域=ABCG 频域=ABC 小波=ABC
+2979,ABCG,ABCG,ABC,ABC,ABCG,0.5601,1.1844,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+2983,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2987,ABCG,ABC,ABC,ABC,ABC,0.6647,1.184,yellow,yellow,False,三域一致：ABC
+2991,ABCG,ABCG,ABC,ABC,ABCG,0.9845,0.0992,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+2977,ABCG,ABCG,ABCG,ABCG,ABCG,0.9248,0.2785,yellow,yellow,False,三域一致：ABCG
+2981,ABCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+2985,ABCG,ABC,ABC,ABC,ABCG,0.8361,0.4949,yellow,red,True,多域证据不一致：时域=ABC 频域=ABC 小波=ABCG
+2989,ABCG,ABCG,ABC,ABCG,ABCG,0.9891,0.072,green,yellow,True,多域证据不一致：时域=ABC 频域=ABCG 小波=ABCG
+3130,ABG,ABG,ABG,ABG,ABG,0.9969,0.0237,green,green,False,三域一致：ABG
+3133,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3136,ABG,ABG,ABG,ABG,ABG,0.9969,0.024,green,green,False,三域一致：ABG
+3139,ABG,ABG,ABG,ABG,ABG,0.9995,0.0053,green,green,False,三域一致：ABG
+3082,ABG,ABG,ABG,ABG,ABG,0.9954,0.0335,green,green,False,三域一致：ABG
+3085,ABG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3088,ABG,ABG,ABG,ABG,ABG,0.9914,0.0537,green,green,False,三域一致：ABG
+3091,ABG,ABG,ABG,ABG,ABG,0.9981,0.0169,green,green,False,三域一致：ABG
+3356,AC,AC,AC,AC,AC,0.9962,0.027,green,green,False,三域一致：AC
+3359,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3362,AC,AC,AC,AC,AC,0.9951,0.0357,green,green,False,三域一致：AC
+3365,AC,AC,AC,AC,AC,0.9935,0.0479,green,green,False,三域一致：AC
+3357,AC,AC,AC,AC,AC,0.9978,0.0174,green,green,False,三域一致：AC
+3360,AC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3363,AC,AC,AC,AC,AC,0.9959,0.0294,green,green,False,三域一致：AC
+3366,AC,AC,AC,AC,AC,0.9939,0.0457,green,green,False,三域一致：AC
+3331,ACG,ACG,ACG,ACG,ACG,0.9794,0.1399,yellow,yellow,False,三域一致：ACG
+3335,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3339,ACG,ACG,ACG,ACG,ACG,0.8131,0.7183,yellow,yellow,False,三域一致：ACG
+3343,ACG,ACG,ACG,ACG,ACG,0.9547,0.2425,yellow,yellow,False,三域一致：ACG
+3256,ACG,ACG,ACG,ACG,ACG,0.9982,0.0159,green,green,False,三域一致：ACG
+3259,ACG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3262,ACG,ACG,ACG,ACG,ACG,0.982,0.1154,yellow,yellow,False,三域一致：ACG
+3265,ACG,ACG,ACG,ACG,ACG,0.999,0.0097,green,green,False,三域一致：ACG
+3505,AG,AG,AG,AG,AG,0.9991,0.0085,green,green,False,三域一致：AG
+3509,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3513,AG,AG,AG,AG,AG,0.9975,0.0215,green,green,False,三域一致：AG
+3517,AG,AG,AG,AG,AG,0.9905,0.0617,green,green,False,三域一致：AG
+3446,AG,AG,AG,AG,AG,0.999,0.0097,green,green,False,三域一致：AG
+3449,AG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3452,AG,AG,AG,AG,AG,0.9991,0.009,green,green,False,三域一致：AG
+3455,AG,AG,AG,AG,AG,0.9996,0.0047,green,green,False,三域一致：AG
+3608,BC,BC,BC,BC,BC,0.9874,0.0746,green,green,False,三域一致：BC
+3611,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3614,BC,BC,BC,BC,BC,0.9856,0.0837,green,green,False,三域一致：BC
+3617,BC,BC,BC,BC,BC,0.9957,0.0308,green,green,False,三域一致：BC
+3622,BC,BC,BC,BC,BC,0.9988,0.0097,green,green,False,三域一致：BC
+3625,BC,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3628,BC,BC,BC,BC,BC,0.9851,0.0845,green,green,False,三域一致：BC
+3631,BC,BC,BC,BC,BC,0.9972,0.0215,green,green,False,三域一致：BC
+3546,BCG,BCG,BCG,BCG,BCG,0.9991,0.0086,green,green,False,三域一致：BCG
+3549,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3552,BCG,BCG,BCG,BCG,BCG,0.9898,0.0607,green,green,False,三域一致：BCG
+3555,BCG,BCG,BCG,BCG,BCG,0.9985,0.0137,green,green,False,三域一致：BCG
+3522,BCG,BCG,BCG,BCG,BCG,0.9984,0.0136,green,green,False,三域一致：BCG
+3525,BCG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3528,BCG,BCG,BCG,BCG,BCG,0.8807,0.382,yellow,yellow,False,三域一致：BCG
+3531,BCG,BCG,BCG,BCG,BCG,0.9974,0.022,green,green,False,三域一致：BCG
+3698,BG,BG,BG,BG,BG,0.9995,0.0051,green,green,False,三域一致：BG
+3701,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3704,BG,BG,BG,BG,BG,0.9978,0.0191,green,green,False,三域一致：BG
+3707,BG,BG,BG,BG,BG,0.9994,0.0058,green,green,False,三域一致：BG
+3696,BG,BG,BG,BG,BG,0.9991,0.0086,green,green,False,三域一致：BG
+3699,BG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3702,BG,BG,BG,BG,BG,0.9965,0.0294,green,green,False,三域一致：BG
+3705,BG,BG,BG,BG,BG,0.9991,0.0091,green,green,False,三域一致：BG
+3784,CG,CG,CG,CG,CG,0.9828,0.1046,yellow,yellow,False,三域一致：CG
+3787,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3790,CG,CG,CG,CG,CG,0.9986,0.0118,green,green,False,三域一致：CG
+3793,CG,CG,CG,CG,CG,0.9998,0.0027,green,green,False,三域一致：CG
+3821,CG,CG,CG,CG,CG,0.9993,0.0073,green,green,False,三域一致：CG
+3824,CG,AC,ABG,ABG,ABG,0.0945,2.3969,red,red,False,三域一致：AC
+3827,CG,CG,CG,CG,CG,0.9994,0.0057,green,green,False,三域一致：CG
+3830,CG,CG,CG,CG,CG,0.9993,0.0067,green,green,False,三域一致：CG

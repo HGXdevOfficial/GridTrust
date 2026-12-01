@@ -1,0 +1,46 @@
+{
+  "temperature": 0.7159,
+  "physics_thresholds": {
+    "balanced_imb_max": 1.3207,
+    "single_imb_min": 0.1494,
+    "double_imb_min": 0.1476
+  },
+  "conflict_count": 0,
+  "conflict_error_rate": null,
+  "baseline": {
+    "green": {
+      "count": 147,
+      "ratio": 0.4176,
+      "accuracy": 1.0
+    },
+    "yellow": {
+      "count": 139,
+      "ratio": 0.3949,
+      "accuracy": 0.4892
+    },
+    "red": {
+      "count": 66,
+      "ratio": 0.1875,
+      "accuracy": 0.0909
+    },
+    "error_capture": 0.458
+  },
+  "after_physics": {
+    "green": {
+      "count": 143,
+      "ratio": 0.4062,
+      "accuracy": 1.0
+    },
+    "yellow": {
+      "count": 82,
+      "ratio": 0.233,
+      "accuracy": 0.6585
+    },
+    "red": {
+      "count": 127,
+      "ratio": 0.3608,
+      "accuracy": 0.189
+    },
+    "error_capture": 0.7863
+  }
+}

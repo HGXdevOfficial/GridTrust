@@ -1,0 +1,76 @@
+{
+  "faulty": {
+    "total_rows": 11616,
+    "unique_cases": 3872,
+    "groups": 968,
+    "train": 9504,
+    "val": 1056,
+    "test": 1056,
+    "train_types": {
+      "AB": 864,
+      "ABC": 864,
+      "ABCG": 864,
+      "ABG": 864,
+      "AC": 864,
+      "ACG": 864,
+      "AG": 864,
+      "BC": 864,
+      "BCG": 864,
+      "BG": 864,
+      "CG": 864
+    },
+    "val_types": {
+      "AB": 96,
+      "ABC": 96,
+      "ABCG": 96,
+      "ABG": 96,
+      "AC": 96,
+      "ACG": 96,
+      "AG": 96,
+      "BC": 96,
+      "BCG": 96,
+      "BG": 96,
+      "CG": 96
+    },
+    "test_types": {
+      "AB": 96,
+      "ABC": 96,
+      "ABCG": 96,
+      "ABG": 96,
+      "AC": 96,
+      "ACG": 96,
+      "AG": 96,
+      "BC": 96,
+      "BCG": 96,
+      "BG": 96,
+      "CG": 96
+    },
+    "train_zones": {
+      "1": 2376,
+      "2": 2376,
+      "3": 2376,
+      "4": 2376
+    },
+    "val_zones": {
+      "1": 264,
+      "2": 264,
+      "3": 264,
+      "4": 264
+    },
+    "test_zones": {
+      "1": 264,
+      "2": 264,
+      "3": 264,
+      "4": 264
+    }
+  },
+  "healthy": {
+    "total_rows": 1056,
+    "unique_cases": 352,
+    "groups": 352,
+    "train": 846,
+    "val": 105,
+    "test": 105
+  },
+  "leakage_check": "PASS"
+}

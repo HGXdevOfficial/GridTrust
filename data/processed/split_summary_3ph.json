@@ -1,0 +1,57 @@
+{
+  "faulty_3ph": {
+    "total_rows": 3872,
+    "n_features": 144,
+    "groups": 968,
+    "train": 3168,
+    "val": 352,
+    "test": 352,
+    "train_types": {
+      "AB": 288,
+      "ABC": 288,
+      "ABCG": 288,
+      "ABG": 288,
+      "AC": 288,
+      "ACG": 288,
+      "AG": 288,
+      "BC": 288,
+      "BCG": 288,
+      "BG": 288,
+      "CG": 288
+    },
+    "test_types": {
+      "AB": 32,
+      "ABC": 32,
+      "ABCG": 32,
+      "ABG": 32,
+      "AC": 32,
+      "ACG": 32,
+      "AG": 32,
+      "BC": 32,
+      "BCG": 32,
+      "BG": 32,
+      "CG": 32
+    },
+    "train_zones": {
+      "1": 792,
+      "2": 792,
+      "3": 792,
+      "4": 792
+    },
+    "test_zones": {
+      "1": 88,
+      "2": 88,
+      "3": 88,
+      "4": 88
+    }
+  },
+  "healthy_3ph": {
+    "total_rows": 352,
+    "n_features": 144,
+    "groups": 352,
+    "train": 282,
+    "val": 35,
+    "test": 35
+  },
+  "leakage_check": "PASS"
+}

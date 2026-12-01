@@ -1,0 +1,196 @@
+{
+  "ablation": [
+    {
+      "config": "RF-144",
+      "task": "type",
+      "n_feat": 144,
+      "val_acc": 0.6278,
+      "val_f1": 0.6723,
+      "test_acc": 0.6193,
+      "test_f1": 0.6635
+    },
+    {
+      "config": "RF-144",
+      "task": "zone",
+      "n_feat": 144,
+      "val_acc": 0.8693,
+      "val_f1": 0.8726,
+      "test_acc": 0.8722,
+      "test_f1": 0.8758
+    },
+    {
+      "config": "HGB-144",
+      "task": "type",
+      "n_feat": 144,
+      "val_acc": 0.6307,
+      "val_f1": 0.652,
+      "test_acc": 0.6222,
+      "test_f1": 0.6433
+    },
+    {
+      "config": "HGB-144",
+      "task": "zone",
+      "n_feat": 144,
+      "val_acc": 0.8722,
+      "val_f1": 0.8754,
+      "test_acc": 0.8807,
+      "test_f1": 0.8841
+    },
+    {
+      "config": "HGB-派生",
+      "task": "type",
+      "n_feat": 184,
+      "val_acc": 0.6307,
+      "val_f1": 0.6623,
+      "test_acc": 0.6193,
+      "test_f1": 0.6514
+    },
+    {
+      "config": "HGB-派生",
+      "task": "zone",
+      "n_feat": 184,
+      "val_acc": 0.8693,
+      "val_f1": 0.8726,
+      "test_acc": 0.8778,
+      "test_f1": 0.8813
+    }
+  ],
+  "type_report": {
+    "AB": {
+      "precision": 1.0,
+      "recall": 0.59375,
+      "f1-score": 0.7450980392156863,
+      "support": 32.0
+    },
+    "ABC": {
+      "precision": 0.5357142857142857,
+      "recall": 0.46875,
+      "f1-score": 0.5,
+      "support": 32.0
+    },
+    "ABCG": {
+      "precision": 0.6086956521739131,
+      "recall": 0.4375,
+      "f1-score": 0.509090909090909,
+      "support": 32.0
+    },
+    "ABG": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1-score": 0.7692307692307693,
+      "support": 32.0
+    },
+    "AC": {
+      "precision": 0.5641025641025641,
+      "recall": 0.6875,
+      "f1-score": 0.6197183098591549,
+      "support": 32.0
+    },
+    "ACG": {
+      "precision": 0.8636363636363636,
+      "recall": 0.59375,
+      "f1-score": 0.7037037037037037,
+      "support": 32.0
+    },
+    "AG": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1-score": 0.7692307692307693,
+      "support": 32.0
+    },
+    "BC": {
+      "precision": 0.5641025641025641,
+      "recall": 0.6875,
+      "f1-score": 0.6197183098591549,
+      "support": 32.0
+    },
+    "BCG": {
+      "precision": 1.0,
+      "recall": 0.59375,
+      "f1-score": 0.7450980392156863,
+      "support": 32.0
+    },
+    "BG": {
+      "precision": 0.27184466019417475,
+      "recall": 0.875,
+      "f1-score": 0.4148148148148148,
+      "support": 32.0
+    },
+    "CG": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1-score": 0.7692307692307693,
+      "support": 32.0
+    },
+    "accuracy": 0.6193181818181818,
+    "macro avg": {
+      "precision": 0.7643723718112606,
+      "recall": 0.6193181818181818,
+      "f1-score": 0.6513576757683107,
+      "support": 352.0
+    },
+    "weighted avg": {
+      "precision": 0.7643723718112606,
+      "recall": 0.6193181818181818,
+      "f1-score": 0.6513576757683107,
+      "support": 352.0
+    }
+  },
+  "zone_report": {
+    "1": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 88.0
+    },
+    "2": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 88.0
+    },
+    "3": {
+      "precision": 0.6744186046511628,
+      "recall": 0.9886363636363636,
+      "f1-score": 0.8018433179723502,
+      "support": 88.0
+    },
+    "4": {
+      "precision": 0.9855072463768116,
+      "recall": 0.7727272727272727,
+      "f1-score": 0.8662420382165605,
+      "support": 88.0
+    },
+    "accuracy": 0.8778409090909091,
+    "macro avg": {
+      "precision": 0.9149814627569935,
+      "recall": 0.8778409090909092,
+      "f1-score": 0.8813070533329419,
+      "support": 352.0
+    },
+    "weighted avg": {
+      "precision": 0.9149814627569935,
+      "recall": 0.8778409090909091,
+      "f1-score": 0.881307053332942,
+      "support": 352.0
+    }
+  },
+  "author_protocol": {
+    "RF-144": {
+      "acc": 0.6213,
+      "macro_f1": 0.6523
+    },
+    "HGB-144": {
+      "acc": 0.6308,
+      "macro_f1": 0.6561
+    },
+    "HGB-派生": {
+      "acc": 0.6256,
+      "macro_f1": 0.6505
+    }
+  },
+  "n_features": {
+    "base": 144,
+    "with_derived": 184
+  }
+}

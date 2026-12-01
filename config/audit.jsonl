@@ -1,0 +1,247 @@
+{"ts": "2026-11-27 20:58:53", "kind": "config", "detail": {"has_key": true, "model": "deepseek-chat", "source": "file"}}
+{"ts": "2026-11-27 20:59:13", "kind": "simulate", "detail": {"case_id": 646, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 20:59:15", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 646}}
+{"ts": "2026-11-27 21:00:32", "kind": "simulate", "detail": {"case_id": 559, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 21:00:34", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 559}}
+{"ts": "2026-11-27 21:00:34", "kind": "simulate", "detail": {"case_id": 2318, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 21:00:37", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2318}}
+{"ts": "2026-11-27 21:30:32", "kind": "simulate", "detail": {"case_id": 490, "fault_type": "AC", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 21:30:34", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 490}}
+{"ts": "2026-11-27 21:30:40", "kind": "environment", "detail": {"scenario": "thunder"}}
+{"ts": "2026-11-27 21:50:52", "kind": "startup", "detail": {"cases": 352, "scenario": "thunder"}}
+{"ts": "2026-11-27 21:51:59", "kind": "simulate", "detail": {"case_id": 2478, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 21:52:03", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2478}}
+{"ts": "2026-11-27 21:52:05", "kind": "healthcheck", "detail": {"rows": 12, "missing": 0, "ood": 1, "grades": {"green": 0, "yellow": 3, "red": 9}}}
+{"ts": "2026-11-27 21:52:08", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 21:52:08", "kind": "feedback_export", "detail": {"rows": 0}}
+{"ts": "2026-11-27 22:01:06", "kind": "startup", "detail": {"cases": 352, "scenario": "thunder"}}
+{"ts": "2026-11-27 22:01:44", "kind": "review", "detail": {"case_id": 339, "verdict": "incorrect", "corrected_type": "AC"}}
+{"ts": "2026-11-27 22:01:44", "kind": "feedback_export", "detail": {"rows": 1}}
+{"ts": "2026-11-27 22:01:49", "kind": "simulate", "detail": {"case_id": 2478, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:01:53", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2478}}
+{"ts": "2026-11-27 22:02:19", "kind": "simulate", "detail": {"case_id": 3365, "fault_type": "AC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:02:24", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 3365}}
+{"ts": "2026-11-27 22:06:16", "kind": "healthcheck", "detail": {"rows": 352, "missing": 0, "ood": 21, "grades": {"green": 31, "yellow": 143, "red": 178}}}
+{"ts": "2026-11-27 22:06:55", "kind": "review", "detail": {"case_id": 3824, "verdict": "correct", "corrected_type": ""}}
+{"ts": "2026-11-27 22:07:59", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 37}}
+{"ts": "2026-11-27 22:08:00", "kind": "workorder", "detail": {"case_id": 3824, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 22:08:01", "kind": "feedback_export", "detail": {"rows": 2}}
+{"ts": "2026-11-27 22:10:20", "kind": "simulate", "detail": {"case_id": 3455, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:10:25", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:10:58", "kind": "repair", "detail": {"case_id": 3455, "grade": "yellow"}}
+{"ts": "2026-11-27 22:11:02", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:11:05", "kind": "workorder", "detail": {"case_id": 3455, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 22:15:43", "kind": "workorder", "detail": {"case_id": 3455, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 22:20:00", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 339}}
+{"ts": "2026-11-27 22:20:32", "kind": "simulate", "detail": {"case_id": 3455, "fault_type": "AG", "anomaly": "none", "grade": "yellow", "quality": 100.0}}
+{"ts": "2026-11-27 22:20:36", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:22:28", "kind": "simulate", "detail": {"case_id": 3455, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:22:33", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:22:34", "kind": "repair", "detail": {"case_id": 3455, "grade": "yellow"}}
+{"ts": "2026-11-27 22:22:38", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:23:45", "kind": "simulate", "detail": {"case_id": 2396, "fault_type": "AC", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:23:49", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2396}}
+{"ts": "2026-11-27 22:24:01", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2420}}
+{"ts": "2026-11-27 22:27:40", "kind": "simulate", "detail": {"case_id": 3455, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:27:43", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3455}}
+{"ts": "2026-11-27 22:30:50", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 37}}
+{"ts": "2026-11-27 22:30:52", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:36:04", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:36:08", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:36:25", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:38:02", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:38:05", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:38:23", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:38:51", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:38:54", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:39:08", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:39:11", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:43:19", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 200}}
+{"ts": "2026-11-27 22:43:21", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 343}}
+{"ts": "2026-11-27 22:47:42", "kind": "simulate", "detail": {"case_id": 2318, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:47:45", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2318}}
+{"ts": "2026-11-27 22:49:34", "kind": "simulate", "detail": {"case_id": 2636, "fault_type": "BCG", "anomaly": "multi", "grade": "red", "quality": 56.8}}
+{"ts": "2026-11-27 22:49:38", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 2636}}
+{"ts": "2026-11-27 22:53:54", "kind": "simulate", "detail": {"case_id": 287, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:54", "kind": "simulate", "detail": {"case_id": 1248, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:55", "kind": "simulate", "detail": {"case_id": 2269, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:55", "kind": "simulate", "detail": {"case_id": 3202, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:56", "kind": "simulate", "detail": {"case_id": 100, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:56", "kind": "simulate", "detail": {"case_id": 1107, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:57", "kind": "simulate", "detail": {"case_id": 2030, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:57", "kind": "simulate", "detail": {"case_id": 3037, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:58", "kind": "simulate", "detail": {"case_id": 37, "fault_type": "ABCG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:58", "kind": "simulate", "detail": {"case_id": 1032, "fault_type": "ABCG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:59", "kind": "simulate", "detail": {"case_id": 1997, "fault_type": "ABCG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:53:59", "kind": "simulate", "detail": {"case_id": 2989, "fault_type": "ABCG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:00", "kind": "simulate", "detail": {"case_id": 185, "fault_type": "ABG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:01", "kind": "simulate", "detail": {"case_id": 1171, "fault_type": "ABG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:01", "kind": "simulate", "detail": {"case_id": 2168, "fault_type": "ABG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:02", "kind": "simulate", "detail": {"case_id": 3130, "fault_type": "ABG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:02", "kind": "simulate", "detail": {"case_id": 499, "fault_type": "AC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:03", "kind": "simulate", "detail": {"case_id": 1447, "fault_type": "AC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:03", "kind": "simulate", "detail": {"case_id": 2399, "fault_type": "AC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:04", "kind": "simulate", "detail": {"case_id": 3362, "fault_type": "AC", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:04", "kind": "simulate", "detail": {"case_id": 421, "fault_type": "ACG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:05", "kind": "simulate", "detail": {"case_id": 1383, "fault_type": "ACG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:05", "kind": "simulate", "detail": {"case_id": 2323, "fault_type": "ACG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:06", "kind": "simulate", "detail": {"case_id": 3265, "fault_type": "ACG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:07", "kind": "simulate", "detail": {"case_id": 564, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:07", "kind": "simulate", "detail": {"case_id": 1547, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:08", "kind": "simulate", "detail": {"case_id": 2478, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:08", "kind": "simulate", "detail": {"case_id": 3517, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 26.0}}
+{"ts": "2026-11-27 22:54:52", "kind": "simulate", "detail": {"case_id": 3704, "fault_type": "BG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:54:55", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3704}}
+{"ts": "2026-11-27 22:55:27", "kind": "simulate", "detail": {"case_id": 916, "fault_type": "CG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:55:30", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 916}}
+{"ts": "2026-11-27 22:55:54", "kind": "simulate", "detail": {"case_id": 1611, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:55:57", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 1611}}
+{"ts": "2026-11-27 22:56:25", "kind": "simulate", "detail": {"case_id": 2318, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:56:28", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2318}}
+{"ts": "2026-11-27 22:57:01", "kind": "simulate", "detail": {"case_id": 3037, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:57:05", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 3037}}
+{"ts": "2026-11-27 22:59:41", "kind": "simulate", "detail": {"case_id": 185, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:42", "kind": "simulate", "detail": {"case_id": 374, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:42", "kind": "simulate", "detail": {"case_id": 2699, "fault_type": "BC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:43", "kind": "simulate", "detail": {"case_id": 200, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:43", "kind": "simulate", "detail": {"case_id": 3517, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:44", "kind": "simulate", "detail": {"case_id": 3136, "fault_type": "ABG", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:44", "kind": "simulate", "detail": {"case_id": 1221, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:45", "kind": "simulate", "detail": {"case_id": 3188, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:46", "kind": "simulate", "detail": {"case_id": 2470, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:46", "kind": "simulate", "detail": {"case_id": 2813, "fault_type": "BG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:47", "kind": "simulate", "detail": {"case_id": 3790, "fault_type": "CG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:47", "kind": "simulate", "detail": {"case_id": 1611, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:48", "kind": "simulate", "detail": {"case_id": 1383, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:48", "kind": "simulate", "detail": {"case_id": 284, "fault_type": "AB", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:49", "kind": "simulate", "detail": {"case_id": 3517, "fault_type": "AG", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:49", "kind": "simulate", "detail": {"case_id": 2266, "fault_type": "AB", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:50", "kind": "simulate", "detail": {"case_id": 3182, "fault_type": "AB", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:50", "kind": "simulate", "detail": {"case_id": 371, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:51", "kind": "simulate", "detail": {"case_id": 365, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:52", "kind": "simulate", "detail": {"case_id": 2636, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:53", "kind": "simulate", "detail": {"case_id": 2710, "fault_type": "BC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:53", "kind": "simulate", "detail": {"case_id": 3614, "fault_type": "BC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:54", "kind": "simulate", "detail": {"case_id": 2168, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 22:59:54", "kind": "simulate", "detail": {"case_id": 1383, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:09", "kind": "simulate", "detail": {"case_id": 176, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:12", "kind": "simulate", "detail": {"case_id": 284, "fault_type": "AB", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:13", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 176}}
+{"ts": "2026-11-27 23:03:14", "kind": "simulate", "detail": {"case_id": 1383, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:15", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 284}}
+{"ts": "2026-11-27 23:03:18", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 1383}}
+{"ts": "2026-11-27 23:03:18", "kind": "simulate", "detail": {"case_id": 1072, "fault_type": "ABC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:20", "kind": "simulate", "detail": {"case_id": 2168, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:21", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 1072}}
+{"ts": "2026-11-27 23:03:23", "kind": "simulate", "detail": {"case_id": 2636, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:24", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2168}}
+{"ts": "2026-11-27 23:03:26", "kind": "simulate", "detail": {"case_id": 3522, "fault_type": "BCG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:27", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2636}}
+{"ts": "2026-11-27 23:03:29", "kind": "simulate", "detail": {"case_id": 3091, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:03:30", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3522}}
+{"ts": "2026-11-27 23:03:33", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3091}}
+{"ts": "2026-11-27 23:04:27", "kind": "simulate", "detail": {"case_id": 823, "fault_type": "BG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:04:30", "kind": "simulate", "detail": {"case_id": 1221, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:04:30", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 823}}
+{"ts": "2026-11-27 23:04:33", "kind": "simulate", "detail": {"case_id": 2699, "fault_type": "BC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 23:04:33", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 1221}}
+{"ts": "2026-11-27 23:04:36", "kind": "simulate", "detail": {"case_id": 3191, "fault_type": "AB", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:04:36", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 2699}}
+{"ts": "2026-11-27 23:04:40", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3191}}
+{"ts": "2026-11-27 23:06:21", "kind": "simulate", "detail": {"case_id": 2470, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:06:25", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 2470}}
+{"ts": "2026-11-27 23:06:26", "kind": "simulate", "detail": {"case_id": 3704, "fault_type": "BG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:06:30", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 3704}}
+{"ts": "2026-11-27 23:07:23", "kind": "simulate", "detail": {"case_id": 570, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-27 23:07:27", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 570}}
+{"ts": "2026-11-27 23:08:51", "kind": "repair", "detail": {"case_id": 570, "grade": "green"}}
+{"ts": "2026-11-27 23:08:55", "kind": "advice", "detail": {"source": "deepseek", "grade": "green", "case_id": 570}}
+{"ts": "2026-11-27 23:08:59", "kind": "workorder", "detail": {"case_id": 570, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:15:07", "kind": "simulate", "detail": {"case_id": 2710, "fault_type": "BC", "anomaly": "noise", "grade": "red", "quality": 78.8}}
+{"ts": "2026-11-27 23:15:10", "kind": "advice", "detail": {"source": "deepseek", "grade": "red", "case_id": 2710}}
+{"ts": "2026-11-27 23:17:39", "kind": "healthcheck", "detail": {"rows": 35, "missing": 0, "ood": 0, "grades": {"green": 0, "yellow": 2, "red": 33}}}
+{"ts": "2026-11-27 23:18:11", "kind": "healthcheck", "detail": {"rows": 35, "missing": 0, "ood": 0, "grades": {"green": 0, "yellow": 2, "red": 33}}}
+{"ts": "2026-11-27 23:19:47", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:20:18", "kind": "workorder", "detail": {"case_id": 2710, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:40:51", "kind": "review", "detail": {"case_id": 1869, "verdict": "correct", "corrected_type": ""}}
+{"ts": "2026-11-27 23:40:54", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:41:08", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:41:32", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-27 23:41:33", "kind": "model_package", "detail": {"model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 00:14:42", "kind": "simulate", "detail": {"case_id": 365, "fault_type": "ACG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-28 00:14:45", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 365}}
+{"ts": "2026-11-28 00:20:15", "kind": "workorder", "detail": {"case_id": 365, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 00:29:28", "kind": "startup", "detail": {"cases": 352, "scenario": "thunder"}}
+{"ts": "2026-11-28 19:13:53", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 19:14:16", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 19:24:04", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 19:24:36", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 19:51:22", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 19:54:42", "kind": "simulate", "detail": {"case_id": 271, "fault_type": "AG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-28 19:54:45", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 271}}
+{"ts": "2026-11-28 19:55:13", "kind": "workorder", "detail": {"case_id": 271, "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 19:57:40", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 19:59:18", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 20:00:25", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 20:00:50", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 20:01:40", "kind": "startup", "detail": {"cases": 480, "scenario": "normal"}}
+{"ts": "2026-11-28 20:02:27", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 20:07:57", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 20:08:03", "kind": "workorder_live", "detail": {"zone": 2, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:09:59", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:12:23", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:12:44", "kind": "simulate", "detail": {"case_id": 1489, "fault_type": "ABG", "anomaly": "noise", "grade": "yellow", "quality": 78.8}}
+{"ts": "2026-11-28 20:12:47", "kind": "advice", "detail": {"source": "deepseek", "grade": "yellow", "case_id": 1489}}
+{"ts": "2026-11-28 20:13:53", "kind": "workorder_live", "detail": {"zone": 2, "pred": "BG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:28:44", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 20:28:47", "kind": "workorder_live", "detail": {"zone": 2, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:28:50", "kind": "workorder_feedback", "detail": {"ts": "2026-11-28 20:28:50", "order_no": "WO-SIM-20261128202847", "action": "misreport", "zone": 2, "pred": "AG", "grade": "yellow", "source": "feishu_link", "actor": "值班员"}}
+{"ts": "2026-11-28 20:31:22", "kind": "feishu_config", "detail": {"configured": true}}
+{"ts": "2026-11-28 20:31:23", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:31:31", "kind": "workorder_live", "detail": {"zone": 2, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:31:31", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:31:36", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:31:54", "kind": "workorder_live", "detail": {"zone": 3, "pred": "ABG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:31:54", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:32:03", "kind": "workorder_feedback", "detail": {"ts": "2026-11-28 20:32:03", "order_no": "WO-SIM-20261128203153", "action": "misreport", "zone": 3, "pred": "ABG", "grade": "yellow", "source": "feishu_link", "actor": "飞书值班员"}}
+{"ts": "2026-11-28 20:32:25", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:33:35", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:33:36", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:34:36", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:34:37", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:34:53", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 20:35:41", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 20:35:41", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:21:59", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-28 22:34:46", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 22:34:47", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:35:07", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:42:44", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 22:42:45", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:43:03", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:56:29", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-28 22:56:30", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-28 22:56:50", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:15:13", "kind": "startup", "detail": {"cases": 480, "scenario": "thunder"}}
+{"ts": "2026-11-29 00:20:16", "kind": "workorder_live", "detail": {"zone": 2, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:20:17", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:23:37", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:23:38", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:24:33", "kind": "workorder_live", "detail": {"zone": 1, "pred": "BG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:24:34", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:25:25", "kind": "workorder_live", "detail": {"zone": 3, "pred": "BG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:25:26", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:28:09", "kind": "workorder_live", "detail": {"zone": 3, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:28:10", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:44:30", "kind": "workorder_live", "detail": {"zone": 1, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:44:31", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:44:51", "kind": "workorder_live", "detail": {"zone": 3, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:44:51", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:45:43", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:45:52", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:45:53", "kind": "workorder_live", "detail": {"zone": 4, "pred": "AG", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:45:53", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:49:57", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:53:30", "kind": "workorder_live", "detail": {"zone": 3, "pred": "BC", "model": "catboost-type+hgb-zone v1.0"}}
+{"ts": "2026-11-29 00:53:31", "kind": "feishu_push", "detail": {"ok": true, "code": 0, "msg": "success"}}
+{"ts": "2026-11-29 00:54:03", "kind": "workorder_live", "detail": {"zone": 3, "pred": "BC", "model": "catboost-type+hgb-zone v1.0"}}

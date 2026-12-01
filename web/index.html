@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>电盾明鉴 · 故障可信度评估与防误报引擎</title>
+<meta name="theme-color" content="#101114" />
+<link rel="stylesheet" href="style.css" />
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("gridmodel-theme");
+    document.documentElement.dataset.theme = (t === "light" || t === "dark") ? t : "dark";
+  } catch (e) {
+    document.documentElement.dataset.theme = "dark";
+  }
+})();
+</script>
+<script>
+(function () {
+  var ok = false;
+  try {
+    ok = !!(sessionStorage.getItem("gm-auth") || localStorage.getItem("gm-auth"));
+  } catch (e) { ok = false; }
+  if (!ok) {
+    var next = location.pathname + location.search;
+    location.replace("/login.html?next=" + encodeURIComponent(next));
+  }
+})();
+</script>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js" } }
+</script>
+</head>
+<body>
+<div class="page-enter" id="page-enter" aria-hidden="true">
+  <div class="page-enter-mark">
+    <div class="page-enter-logo">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+      </svg>
+    </div>
+    <div class="page-enter-name">电盾明鉴</div>
+    <div class="page-enter-sub">正在进入控制台</div>
+  </div>
+</div>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+      </svg>
+    </div>
+    <div>
+      <h1>电盾明鉴</h1>
+      <p>面向高比例新能源配网的故障可信度评估与防误报引擎</p>
+    </div>
+  </div>
+  <nav class="tabs" id="nav">
+    <button data-view="overview" class="active">总览研判</button>
+    <button data-view="scene">三维配电室</button>
+    <button data-view="geo">地理态势</button>
+    <button data-view="healthcheck">健康体检</button>
+    <button data-view="operations">运维中心</button>
+    <button data-view="backtest">历史回测</button>
+    <button data-view="evidence">可信证据</button>
+    <button data-view="settings">设置</button>
+  </nav>
+  <div class="top-status">
+    <span class="pill" id="env-pill">正常工况</span>
+    <span class="pill" id="api-pill"><i class="dot"></i> 模型就绪</span>
+    <button class="theme-toggle" id="theme-toggle" type="button" title="切换明暗主题"><span id="theme-label">夜间</span></button>
+    <button class="ghost-btn btn-sm" id="btn-logout" type="button">退出</button>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== 总览研判 ==================== -->
+  <section class="view active" id="view-overview">
+    <div class="kpis" id="kpis"></div>
+
+    <!-- ==================== OpenDSS 实时仿真 ==================== -->
+    <div class="panel live-panel" id="live-panel">
+      <div class="panel-head">
+        <h2>OpenDSS 实时仿真 <span class="tag" id="live-state-tag">未运行</span></h2>
+        <div class="sim-actions">
+          <button id="live-start" class="primary-btn">启动仿真</button>
+          <button id="live-stop" class="ghost-btn" disabled>停止</button>
+          <button id="live-clear" class="ghost-btn">清除故障</button>
+          <button id="live-attr-btn" class="ghost-btn">证据归因</button>
+          <button id="live-wo" class="ghost-btn">导出工单</button>
+        </div>
+      </div>
+      <div class="live-controls">
+        <label>量测位置
+          <select id="live-measloc">
+            <option value="1">1 号 · 城区主干</option>
+            <option value="2">2 号 · 工业园区</option>
+            <option value="3">3 号 · 沿海支线</option>
+            <option value="4">4 号 · 山区末端</option>
+          </select>
+        </label>
+        <label>注入类型
+          <select id="live-type">
+            <option value="AG">AG 单相接地</option>
+            <option value="BG">BG 单相接地</option>
+            <option value="CG">CG 单相接地</option>
+            <option value="AB">AB 两相短路</option>
+            <option value="BC">BC 两相短路</option>
+            <option value="AC">AC 两相短路</option>
+            <option value="ABG">ABG 两相接地</option>
+            <option value="BCG">BCG 两相接地</option>
+            <option value="ACG">ACG 两相接地</option>
+            <option value="ABC">ABC 三相短路</option>
+            <option value="ABCG">ABCG 三相接地</option>
+          </select>
+        </label>
+        <label>注入区段
+          <select id="live-zone">
+            <option value="1">1 号 · 城区主干</option>
+            <option value="2">2 号 · 工业园区</option>
+            <option value="3">3 号 · 沿海支线</option>
+            <option value="4">4 号 · 山区末端</option>
+          </select>
+        </label>
+        <label>过渡电阻(Ω)
+          <input id="live-R" type="number" step="0.01" min="0" value="0.02" style="width:84px" />
+        </label>
+        <button id="live-inject" class="danger-btn">一键注入故障</button>
+      </div>
+      <div class="live-alert" id="live-alert" hidden><i class="alert-dot"></i>检测到故障：<span id="live-alert-text"></span></div>
+      <div class="live-attr" id="live-attr" hidden></div>
+      <details class="feishu-box" id="feishu-box">
+        <summary>飞书推送 <span class="tag" id="feishu-tag" style="background:#475569">未配置</span></summary>
+        <div class="feishu-body">
+          <input id="feishu-url" placeholder="群机器人 Webhook URL（https://open.feishu.cn/open-apis/bot/v2/hook/...）" />
+          <input id="feishu-secret" placeholder="签名校验 Secret（可选）" />
+          <div class="feishu-actions">
+            <button id="feishu-save" class="ghost-btn">保存</button>
+            <button id="feishu-test" class="ghost-btn">发送测试</button>
+            <span class="hint inline">检测到故障自动推送告警卡片；卡片按钮可回写工单状态。</span>
+          </div>
+        </div>
+      </details>
+      <div class="live-telemetry">
+        <div class="live-volt">
+          <div class="volt-card"><span>A 相</span><b id="v-a">--</b><i>V</i></div>
+          <div class="volt-card"><span>B 相</span><b id="v-b">--</b><i>V</i></div>
+          <div class="volt-card"><span>C 相</span><b id="v-c">--</b><i>V</i></div>
+        </div>
+        <div class="live-meter">
+          <div class="meter-row"><span>故障概率</span>
+            <div class="meter-bar"><div id="prob-fill" class="meter-fill"></div></div><b id="prob-val">--</b></div>
+          <div class="meter-row"><span>研判结果</span><b id="live-pred">待机</b></div>
+          <div class="meter-row"><span>定位区段</span><b id="live-zone-res">--</b></div>
+          <div class="meter-row"><span>影响区段</span><b id="live-affected">--</b></div>
+          <div class="meter-row"><span>可信等级</span><b id="live-grade">--</b></div>
+        </div>
+        <div class="live-wave">
+          <canvas id="live-canvas" width="720" height="120"></canvas>
+          <span class="hint inline">三相电压时域波形（实时合成，含谐波与噪声）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel sim-panel">
+      <div class="panel-head">
+        <h2>一键故障演练</h2>
+        <div class="sim-actions">
+          <button id="btn-run" class="primary-btn">模拟故障并研判</button>
+          <button id="btn-repair" class="ghost-btn">修复异常</button>
+          <button id="btn-report" class="ghost-btn">导出工单</button>
+        </div>
+      </div>
+      <div class="sim-controls">
+        <label>故障类型
+          <select id="sel-type">
+            <option value="random">随机</option>
+            <option value="AB">AB 两相短路</option>
+            <option value="ABC">ABC 三相短路</option>
+            <option value="ABCG">ABC 三相接地</option>
+            <option value="ABG">ABG 两相接地</option>
+            <option value="AC">AC 两相短路</option>
+            <option value="ACG">ACG 两相接地</option>
+            <option value="AG">AG 单相接地</option>
+            <option value="BC">BC 两相短路</option>
+            <option value="BCG">BCG 两相接地</option>
+            <option value="BG">BG 单相接地</option>
+            <option value="CG">CG 单相接地</option>
+          </select>
+        </label>
+        <label>故障区段
+          <select id="sel-zone">
+            <option value="any">不限</option>
+            <option value="1">1 号 · 城区主干</option>
+            <option value="2">2 号 · 工业园区</option>
+            <option value="3">3 号 · 沿海支线</option>
+            <option value="4">4 号 · 山区末端</option>
+          </select>
+        </label>
+        <label>现场异常
+          <select id="sel-anomaly">
+            <option value="none">无异常（对照组）</option>
+            <option value="dropout">通道丢包</option>
+            <option value="noise" selected>量测噪声</option>
+            <option value="telemetry">遥信抖动</option>
+            <option value="delay">采样延迟</option>
+            <option value="multi">多异常叠加</option>
+          </select>
+        </label>
+        <label class="range-label">异常强度 <b id="intensity-val">6%</b>
+          <input type="range" id="rng-intensity" min="1" max="30" value="6" />
+        </label>
+      </div>
+      <div class="sim-stage" id="sim-stage">
+        <div class="sim-empty">
+          <div class="radar"><span></span></div>
+          <p>选择故障类型与现场异常，点击「模拟故障并研判」</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head"><h2>证据归因</h2></div>
+        <div id="panel-attribution" class="placeholder">研判后展示影响结论的关键特征组</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>相似案例</h2></div>
+        <div id="panel-similar" class="placeholder">研判后展示历史相似案例</div>
+      </div>
+      <div class="panel advice-panel">
+        <div class="panel-head"><h2>智能处置建议</h2><span class="tag" id="advice-source"></span></div>
+        <div id="panel-advice" class="placeholder">研判后自动生成处置方案</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>可信度分级分布</h2></div>
+        <div class="donut-row">
+          <div class="donut" id="donut"><div class="donut-center"><b id="donut-total">0</b><span>样本</span></div></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <p class="hint">绿色可直接采用，黄色需人工复核，红色建议拦截。分布会随环境工况变化。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>各故障类型识别率</h2></div>
+        <div class="bars" id="bars"></div>
+        <p class="hint">越低说明该类越难识别，通常需要人工重点复核。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>区段健康与地理环境</h2>
+        <span class="hint inline">环境风险越高、下游用户越多，越应优先复核</span>
+      </div>
+      <div id="zone-health" class="zone-health"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>样本库</h2>
+        <div class="filters" id="filters">
+          <button class="chip active" data-grade="all">全部</button>
+          <button class="chip" data-grade="green">绿</button>
+          <button class="chip" data-grade="yellow">黄</button>
+          <button class="chip" data-grade="red">红</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>真实类型</th><th>模型判断</th><th>区段</th><th>可信度</th><th>等级</th></tr>
+          </thead>
+          <tbody id="case-body"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="prev" class="ghost-btn">上一页</button>
+        <span id="page-info">1 / 1</span>
+        <button id="next" class="ghost-btn">下一页</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 三维配电室 ==================== -->
+  <section class="view" id="view-scene">
+    <div class="scene-layout">
+      <div class="panel scene-panel">
+        <div class="panel-head">
+          <h2>配电室三维态势</h2>
+          <div class="scene-tools">
+            <button class="chip active" data-preset="all">全景</button>
+            <button class="chip" data-preset="transformer">变压器</button>
+            <button class="chip" data-preset="cabinet">开关柜</button>
+            <button class="chip" data-preset="feeder">出线</button>
+            <button id="btn-scene-fault" class="danger-btn">注入故障</button>
+            <button id="btn-scene-reset" class="ghost-btn">复位</button>
+          </div>
+        </div>
+        <div id="scene-container" class="scene-container">
+          <div class="scene-loading">正在构建三维场景…</div>
+        </div>
+        <div class="scene-legend">
+          <span><i class="dot green"></i>可信度高 · 可采用</span>
+          <span><i class="dot yellow"></i>可信度中 · 待复核</span>
+          <span><i class="dot red"></i>可信度低 · 建议拦截</span>
+          <span><i class="dot orange"></i>受故障影响 · 电压跌落 ≥5%</span>
+          <span><i class="dot fault"></i>故障标记（红）· 预测故障位置</span>
+          <span class="hint inline">红色火焰 = 故障在哪；区段发光色 = 可信度/受影响程度（绿正常·橙受影响·红故障）。左键旋转 · 滚轮缩放 · 右键平移 · 点击设备查看详情</span>
+        </div>
+      </div>
+      <aside class="panel device-panel">
+        <h3>设备信息</h3>
+        <div id="device-info" class="placeholder">点击场景中的设备查看详情</div>
+        <h3>故障影响范围</h3>
+        <div id="impact-list" class="placeholder">研判后展示下游区段与受影响用户</div>
+        <h3>环境档案</h3>
+        <div id="env-profile" class="placeholder">选择设备后展示所在区段的环境指标</div>
+      </aside>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h2>离线 GIS 单线拓扑</h2>
+        <span class="tag">空间拓扑 · 设备 · 操作边界</span>
+      </div>
+      <div id="gis-topology" class="gis-topology"></div>
+      <div id="topology-detail" class="topology-detail">点击区段查看上游断路器、联络开关与负荷信息</div>
+      <p class="hint">拓扑仅用于离线辅助研判；联络线虚线不代表允许合环，任何操作均须调度核算与批准。</p>
+    </div>
+  </section>
+
+  <!-- ==================== GIS 地理态势 ==================== -->
+  <section class="view" id="view-geo">
+    <div class="panel geo-panel">
+      <div class="panel-head">
+        <h2>GIS 地理态势 · 卫星地形</h2>
+        <span class="tag">俯视卫星底图 · 真实高程 · 实时联动</span>
+      </div>
+      <div id="geo-container" class="geo-container">
+        <div class="scene-loading">正在加载卫星地形…</div>
+      </div>
+      <div class="scene-legend">
+        <span><i class="dot green"></i>运行正常</span>
+        <span><i class="dot orange"></i>受故障影响</span>
+        <span><i class="dot red"></i>故障区段</span>
+        <span><i class="dot blue"></i>雷暴落雷风险</span>
+        <span class="hint inline">拖动旋转 · 滚轮缩放 · 右键平移；区段看板随实时电压刷新</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 历史数据健康体检 ==================== -->
+  <section class="view" id="view-healthcheck">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>历史 CSV 健康体检</h2>
+        <span class="tag">本地内存处理 · 最大 5 MB / 500 行</span>
+      </div>
+      <div class="upload-bar">
+        <input id="health-file" type="file" accept=".csv,text/csv" />
+        <button id="btn-healthcheck" class="primary-btn">上传并体检</button>
+      </div>
+      <p class="hint">需包含模型要求的 144 个特征列，可选 case_id、faultLabel、locLabel。文件不会保存到服务器；上传数据仅用于本次分析。</p>
+      <div id="health-report" class="placeholder">选择历史 CSV，检查缺失、重复、分布外样本、可信度与识别准确性</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>逐行风险清单</h2><span class="tag">最多展示 200 行</span></div>
+      <div class="table-wrap health-table-wrap">
+        <table>
+          <thead><tr><th>行号</th><th>样本编号</th><th>真实 / 预测</th><th>区段</th><th>可信度</th><th>质量</th><th>等级</th><th>问题与建议</th></tr></thead>
+          <tbody id="health-body"><tr><td colspan="8" class="placeholder">尚未上传数据</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 运维中心 ==================== -->
+  <section class="view" id="view-operations">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>告警归并与复核优先级</h2>
+        <button id="btn-incidents-refresh" class="ghost-btn">刷新事件</button>
+      </div>
+      <div id="incident-summary" class="metric-strip"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优先级</th><th>区段</th><th>故障类型</th><th>归并告警</th><th>红 / 黄 / 绿</th><th>平均可信度</th><th>复核状态</th><th>操作</th></tr></thead>
+          <tbody id="incident-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">按“预测区段 + 预测类型”压缩重复告警，P1 对应红灯事件；归并不代表故障已确认。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>人工复核闭环</h2><span class="tag">复核留痕</span></div>
+        <div id="review-case" class="review-case">从上方事件表选择一条记录</div>
+        <div class="form-row"><label>纠正类型</label><select id="review-corrected"><option value="">不纠正 / 仅确认结论</option></select></div>
+        <div class="form-row"><label>复核人</label><input id="review-reviewer" type="text" value="调度员" maxlength="40" /></div>
+        <div class="form-row review-note-row"><label>复核说明</label><textarea id="review-note" maxlength="500" placeholder="记录现场核查、录波与保护动作依据"></textarea></div>
+        <div class="form-actions">
+          <button class="primary-btn" data-verdict="correct">结论正确</button>
+          <button class="danger-btn" data-verdict="incorrect">结论错误</button>
+          <button class="ghost-btn" data-verdict="uncertain">暂不确定</button>
+        </div>
+        <p class="hint">纠正结论时请同步选择正确的故障类型。已确认和已纠正记录可导出为增量微调样本。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>复核记录与资产导出</h2></div>
+        <div class="form-actions asset-actions">
+          <a class="ghost-btn download-link" href="/api/feedback/export" download>导出反馈 CSV</a>
+          <a class="ghost-btn download-link" href="/api/model-package" download>导出模型学件包</a>
+        </div>
+        <div id="review-stats" class="metric-strip"></div>
+        <div id="review-history" class="review-history placeholder">暂无复核记录</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 历史回测 ==================== -->
+  <section class="view" id="view-backtest">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>历史回测</h2>
+        <div class="bt-controls">
+          <button id="bt-play" class="primary-btn">播放</button>
+          <button id="bt-prev" class="ghost-btn">上一帧</button>
+          <button id="bt-next" class="ghost-btn">下一帧</button>
+          <select id="bt-speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="5">5×</option>
+          </select>
+        </div>
+      </div>
+      <input type="range" id="bt-slider" min="0" max="0" value="0" class="bt-slider" />
+      <div class="bt-stats" id="bt-stats"></div>
+      <canvas id="bt-chart" class="chart"></canvas>
+      <div id="bt-frame" class="bt-frame"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 可信证据 ==================== -->
+  <section class="view" id="view-evidence">
+    <div class="evidence-grid">
+      <div class="panel">
+        <div class="panel-head"><h2>可靠性曲线</h2><span class="tag">校准前 vs 校准后</span></div>
+        <canvas id="ev-reliability" class="chart"></canvas>
+        <p class="hint" id="ev-rel-note"></p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>风险–覆盖曲线</h2><span class="tag">拦截取舍</span></div>
+        <canvas id="ev-coverage" class="chart"></canvas>
+        <p class="hint" id="ev-cov-note"></p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>异常敏感度</h2><span class="tag">噪声强度扫描</span></div>
+        <canvas id="ev-sensitivity" class="chart"></canvas>
+        <p class="hint" id="ev-sens-note"></p>
+      </div>
+    </div>
+    <div class="panel" id="ev-summary"></div>
+  </section>
+
+  <!-- ==================== 设置 ==================== -->
+  <section class="view" id="view-settings">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head"><h2>大模型接口</h2><span class="tag">DeepSeek</span></div>
+        <div class="form-row">
+          <label>API Key</label>
+          <input id="inp-key" type="password" autocomplete="off" placeholder="粘贴你的 DeepSeek API Key" />
+        </div>
+        <div class="form-row">
+          <label>模型名称</label>
+          <input id="inp-model" type="text" placeholder="deepseek-chat" />
+        </div>
+        <div class="form-actions">
+          <button id="btn-save-key" class="primary-btn">保存</button>
+          <button id="btn-test-key" class="ghost-btn">测试连接</button>
+        </div>
+        <p class="hint" id="key-state">正在读取配置…</p>
+        <p class="hint">Key 仅保存在本机 config/secrets.json，页面只显示掩码；调用失败时自动切换本地规则模板，演示不中断。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>环境工况</h2><span class="tag">地理与气象影响</span></div>
+        <div id="env-cards" class="env-cards"></div>
+        <p class="hint">环境工况会改变区段环境风险，并参与气象环境校核，进而影响三色分级结果。</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>分级阈值</h2><span class="tag">只读</span></div>
+      <div id="threshold-info" class="threshold-info"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>审计日志</h2>
+        <button id="btn-audit-refresh" class="ghost-btn">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间</th><th>类型</th><th>详情</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  演示基于 IEEE-13 公开仿真数据与注入扰动，仅用于方法验证，不接入真实电网。
+  <span class="tip" data-tip="可信度表示这条判断有多可靠，不代表电网设备本身的可靠性。">可信度说明</span>
+</footer>
+
+<div id="toast" class="toast"></div>
+<div class="modal-mask" id="wo-modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>故障工单</h3>
+      <button id="wo-close" class="ghost-btn">关闭</button>
+    </div>
+    <div class="modal-body" id="wo-body"></div>
+    <div class="modal-actions">
+      <button id="wo-misreport" class="ghost-btn">标记误报</button>
+      <button id="wo-confirm" class="primary-btn">确认派单</button>
+    </div>
+  </div>
+</div>
+<div id="print-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
