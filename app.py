@@ -943,7 +943,7 @@ def _feishu_on_frame(frame):
 
 
 def _feedback_stats():
-    counts = {"confirm": 0, "misreport": 0}
+    counts = {"confirm": 0, "misreport": 0, "repair": 0}
     items = []
     if os.path.exists(WO_FEEDBACK_FILE):
         try:
@@ -962,6 +962,7 @@ def _feedback_stats():
         except Exception:
             pass
     return {"confirm": counts["confirm"], "misreport": counts["misreport"],
+            "repair": counts["repair"],
             "total": len(items), "recent": items[-5:][::-1]}
 
 
@@ -2416,6 +2417,41 @@ def api_sim_workorder_feedback_list():
         except Exception:
             pass
     return jsonify({"items": items[-60:][::-1], "stats": _feedback_stats()})
+
+
+@app.route("/api/sim/workorder/repair", methods=["POST"])
+def api_sim_workorder_repair():
+    """现场确认修复：直接清除引擎中的故障，并记入运维中心。"""
+    data = request.get_json(silent=True) or {}
+    no = (data.get("order_no") or "").strip()
+    wo = SIM.get("wo") or {}
+    order = wo.get("data") or {}
+    case = order.get("case") or {}
+    try:
+        eng = _sim_engine()
+        with _ENG_LOCK:
+            eng.clear_fault()
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+    with SIM["lock"]:
+        SIM["p_hist"] = []
+        SIM["latest_obs"] = None
+    if wo and (not no or no == wo.get("order_no")):
+        wo["status"] = "repaired"
+        SIM["wo"] = wo
+    rec = {"ts": now_str(), "order_no": no or wo.get("order_no"), "action": "repair",
+           "zone": case.get("zone"), "zone_name": case.get("zone_name"),
+           "pred": case.get("pred"), "corrected_zone": None, "corrected_type": None,
+           "source": "feishu_link", "actor": (data.get("actor") or "现场人员")}
+    try:
+        os.makedirs(CONFIG, exist_ok=True)
+        with open(WO_FEEDBACK_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+    audit("workorder_repair", rec)
+    return jsonify({"ok": True, "status": "repaired", "record": rec,
+                    "stats": _feedback_stats()})
 
 
 @app.route("/api/sim/workorder/feedback/stats")

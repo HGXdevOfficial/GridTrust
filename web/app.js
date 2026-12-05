@@ -1253,13 +1253,19 @@ async function loadWoFeedback() {
     ["累计反馈", s.total || 0],
     ["确认正确", s.confirm || 0, "#6ee7b7"],
     ["判定错误", s.misreport || 0, "#fca5a5"],
+    ["确认修复", s.repair || 0, "#2dd4bf"],
   ]);
   $("#wo-feedback-list").innerHTML = data.items.length ? data.items.map((x) => {
+    const repair = x.action === "repair";
     const ok = x.action === "confirm";
-    const detail = ok
-      ? `${x.zone} 号 · ${x.pred || "-"}`
-      : `模型 ${x.zone} 号/${x.pred || "-"} → 纠正 ${x.corrected_zone || "?"} 号${x.corrected_type ? " / " + x.corrected_type : ""}`;
-    return `<div class="review-record"><b style="color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? "确认派单" : "标记误报"} · 工单 ${esc(x.order_no || "-")}</b><span>${esc(x.ts)} · ${esc(x.actor || "现场人员")} · ${esc(detail)}</span></div>`;
+    const color = repair ? "#2dd4bf" : ok ? "#6ee7b7" : "#fca5a5";
+    const label = repair ? "确认修复" : ok ? "确认派单" : "标记误报";
+    const detail = repair
+      ? `${x.zone || "?"} 号 · ${x.pred || "-"} 已清除`
+      : ok
+        ? `${x.zone} 号 · ${x.pred || "-"}`
+        : `模型 ${x.zone} 号/${x.pred || "-"} → 纠正 ${x.corrected_zone || "?"} 号${x.corrected_type ? " / " + x.corrected_type : ""}`;
+    return `<div class="review-record"><b style="color:${color}">${label} · 工单 ${esc(x.order_no || "-")}</b><span>${esc(x.ts)} · ${esc(x.actor || "现场人员")} · ${esc(detail)}</span></div>`;
   }).join("") : '<div class="placeholder">暂无现场反馈</div>';
 }
 

@@ -125,6 +125,9 @@
     <div class="done">
       <b>反馈已提交</b>
       <p id="success-text"></p>
+      <button class="submit" id="btn-repair" type="button" style="margin-top:18px">确认修复 · 清除故障</button>
+      <p class="hint">点击后立即清除当前故障，系统恢复正常运行。</p>
+      <p class="hint" id="repair-state"></p>
     </div>
   </div>
 
@@ -240,6 +243,7 @@
       var c = (order && order.case) || {};
       $("form-card").hidden = true;
       $("success").hidden = false;
+      $("btn-repair").hidden = false;
       $("success-text").textContent = verdict === "confirm"
         ? "已确认模型判断正确 · " + (c.zone || "") + " 号 " + (c.pred || "") + "，电脑端运维中心已记录。"
         : "已记录纠正结果：模型判断 " + (c.zone || "?") + " 号/" + (c.pred || "?") +
@@ -252,9 +256,29 @@
     });
   }
 
+  function repair() {
+    $("btn-repair").disabled = true;
+    $("btn-repair").textContent = "正在清除…";
+    $("repair-state").textContent = "";
+    fetch("/api/sim/workorder/repair", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ order_no: wo, actor: $("actor").value.trim() })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || "清除失败");
+      $("btn-repair").hidden = true;
+      $("repair-state").textContent = "故障已清除，系统恢复正常。";
+    }).catch(function (e) {
+      $("btn-repair").disabled = false;
+      $("btn-repair").textContent = "确认修复 · 清除故障";
+      $("repair-state").textContent = e.message || "清除失败，请重试。";
+    });
+  }
+
   $("c-right").addEventListener("click", function () { choose("confirm"); });
   $("c-wrong").addEventListener("click", function () { choose("misreport"); });
   $("btn-submit").addEventListener("click", submit);
+  $("btn-repair").addEventListener("click", repair);
   renderChoices();
   load();
 })();
