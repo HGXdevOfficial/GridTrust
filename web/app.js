@@ -138,6 +138,14 @@ function switchView(name) {
       if (state.live.latest) syncGeoFrame(state.live.latest);
     });
   }
+  if (name === "judge") {
+    loadJudgeStatus().catch(() => {});
+    if (!judgeTimer) {
+      judgeTimer = setInterval(() => {
+        if (state.view === "judge") loadJudgeStatus().catch(() => {});
+      }, 3000);
+    }
+  }
   if (name === "backtest") setTimeout(drawBacktestChart, 40);
   if (name === "evidence") {
     loadEvidence().then(() => setTimeout(redrawEvidenceCharts, 40));
@@ -783,6 +791,7 @@ async function ensureScene() {
 
 /* ============================================================ GIS 地理态势 */
 let geoPromise = null;
+let judgeTimer = null;
 async function ensureGeo() {
   if (state.geo) return state.geo;
   if (geoPromise) return geoPromise;
@@ -1616,6 +1625,8 @@ function bindEvents() {
   $("#live-stop").addEventListener("click", liveStop);
   $("#live-inject").addEventListener("click", liveInject);
   $("#live-clear").addEventListener("click", liveClear);
+  $("#judge-start").addEventListener("click", startJudgeMode);
+  $("#judge-stop").addEventListener("click", stopJudgeMode);
   $("#live-attr-btn").addEventListener("click", liveAttribution);
   $("#live-wo").addEventListener("click", exportLiveWorkorder);
   $("#feishu-save").addEventListener("click", saveFeishu);
@@ -2019,6 +2030,61 @@ async function handleWorkorderUrl() {
   const no = p.get("wo");
   if (!no) return;
   await openWorkorder(no, p.get("act") || "view");
+}
+
+/* ============================================================ 评委互动 */
+async function loadJudgeStatus() {
+  const j = await getJSON("/api/judge/status");
+  const active = !!j.active;
+  const online = !!j.online;
+  const code = active ? j.code : "";
+  $("#judge-start").disabled = active;
+  $("#judge-stop").disabled = !active;
+  $("#judge-live-tag").textContent = active ? (online ? "评委已接入" : "等待扫码") : "未开启";
+  $("#judge-online").textContent = active ? (online ? "评委已接入" : "等待扫码") : "—";
+  $("#judge-code").textContent = code || "------";
+  $("#judge-code-2").textContent = code || "—";
+  $("#judge-last").textContent = j.last
+    ? `${j.last.type} · ${j.last.name}`
+    : "暂无";
+  const img = $("#judge-qr");
+  const empty = $("#judge-qr-empty");
+  const urlEl = $("#judge-url");
+  if (active) {
+    if (img.dataset.code !== code) {
+      img.dataset.code = code;
+      img.src = "/api/judge/qr.svg?code=" + encodeURIComponent(code) + "&t=" + Date.now();
+    }
+    img.hidden = false;
+    empty.hidden = true;
+    urlEl.textContent = `${location.origin}/judge.html?code=${code}`;
+  } else {
+    img.hidden = true;
+    img.removeAttribute("src");
+    img.dataset.code = "";
+    empty.hidden = false;
+    urlEl.textContent = "—";
+  }
+}
+
+async function startJudgeMode() {
+  try {
+    await postJSON("/api/judge/start", {});
+    toast("评委模式已开启，请让评委扫码");
+    await loadJudgeStatus();
+  } catch (e) {
+    toast("开启失败：" + e.message);
+  }
+}
+
+async function stopJudgeMode() {
+  try {
+    await postJSON("/api/judge/stop", {});
+    toast("已结束评委模式并清除故障");
+    await loadJudgeStatus();
+  } catch (e) {
+    toast("结束失败：" + e.message);
+  }
 }
 
 /* ============================================================ 启动 */

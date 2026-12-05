@@ -9,13 +9,13 @@ echo.
 python --version >nul 2>&1
 if errorlevel 1 goto NOPY
 
-python -c "import flask, catboost, sklearn, joblib, pandas" >nul 2>&1
+python -c "import flask, catboost, sklearn, joblib, pandas, qrcode" >nul 2>&1
 if errorlevel 1 goto INSTALL
 goto RUN
 
 :INSTALL
 echo Missing dependencies, installing...
-python -m pip install flask catboost scikit-learn joblib pandas
+python -m pip install flask catboost scikit-learn joblib pandas qrcode
 if errorlevel 1 goto FAIL
 
 :RUN

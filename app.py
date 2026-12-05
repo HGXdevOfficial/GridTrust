@@ -2096,6 +2096,173 @@ def api_sim_clear():
     return jsonify({"ok": True, "frame": latest})
 
 
+# ---------------------------------------------------------------- 评委扫码互动
+# 单场只允许一位评委持有控制权：扫码后先到先得，其他人看到“已有评委在操作”。
+JUDGE = {"lock": threading.Lock(), "session": None}
+JUDGE_IDLE = 180   # 控制权空闲回收（秒）
+JUDGE_MAX = 3600   # 单场评委模式最长时长（秒）
+
+try:
+    import qrcode
+    import qrcode.image.svg
+except Exception:
+    qrcode = None
+
+
+def _public_base():
+    base = os.environ.get("PUBLIC_BASE_URL", "") or request.host_url
+    return base.strip().rstrip("/")
+
+
+def _judge_session():
+    """取出当前会话并处理超时；调用方需持有 JUDGE['lock']。"""
+    s = JUDGE["session"]
+    if not s:
+        return None
+    now = time.time()
+    if now - s.get("created", now) > JUDGE_MAX:
+        JUDGE["session"] = None
+        return None
+    if s.get("token") and now - s.get("seen", 0) > JUDGE_IDLE:
+        s["token"] = None
+        s["seen"] = 0
+    return s
+
+
+def _judge_ok(s, token):
+    return bool(s and s.get("token") and token and token == s["token"])
+
+
+@app.route("/api/judge/start", methods=["POST"])
+def api_judge_start():
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not s:
+            s = {"code": "%06d" % (int.from_bytes(os.urandom(4), "big") % 1000000),
+                 "created": time.time(), "token": None, "seen": 0, "last": None}
+            JUDGE["session"] = s
+        return jsonify({"ok": True, "code": s["code"],
+                        "url": "%s/judge.html?code=%s" % (_public_base(), s["code"])})
+
+
+@app.route("/api/judge/status")
+def api_judge_status():
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not s:
+            return jsonify({"active": False, "online": False, "last": None})
+        return jsonify({"active": True, "code": s["code"], "online": bool(s.get("token")),
+                        "idle": int(time.time() - s.get("seen", 0)) if s.get("token") else 0,
+                        "last": s.get("last")})
+
+
+@app.route("/api/judge/claim", methods=["POST"])
+def api_judge_claim():
+    data = request.get_json(silent=True) or {}
+    code = str(data.get("code", "")).strip()
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not s:
+            return jsonify({"ok": False, "error": "电脑端尚未开启评委模式"}), 404
+        if code != s["code"]:
+            return jsonify({"ok": False, "error": "二维码已失效，请重新扫描"}), 403
+        if s.get("token"):
+            return jsonify({"ok": False, "error": "已有评委在操作，请稍候"}), 409
+        token = os.urandom(12).hex()
+        s["token"] = token
+        s["seen"] = time.time()
+        return jsonify({"ok": True, "token": token})
+
+
+@app.route("/api/judge/heartbeat", methods=["POST"])
+def api_judge_heartbeat():
+    data = request.get_json(silent=True) or {}
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not _judge_ok(s, data.get("token")):
+            return jsonify({"ok": False, "online": False}), 401
+        s["seen"] = time.time()
+        return jsonify({"ok": True, "online": True})
+
+
+@app.route("/api/judge/submit", methods=["POST"])
+def api_judge_submit():
+    data = request.get_json(silent=True) or {}
+    try:
+        zone = int(data.get("zone", 0))
+        ftype = str(data.get("type", "")).upper()
+        R = float(data.get("resistance", 0.02))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "参数不合法"}), 400
+    if zone not in ZONE_MAP or ftype not in TYPE_INFO:
+        return jsonify({"ok": False, "error": "区段或故障类型不合法"}), 400
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not _judge_ok(s, data.get("token")):
+            return jsonify({"ok": False, "error": "控制权已失效，请重新扫码"}), 401
+    if not SIM["running"]:
+        _reset_engine_fault()
+        sim_start(1)
+    eng = _sim_engine()
+    with _ENG_LOCK:
+        ok = eng.inject_fault(zone, ftype, R)
+    with SIM["lock"]:
+        SIM["p_hist"] = []
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if s:
+            s["seen"] = time.time()
+            s["last"] = {"zone": zone, "type": ftype,
+                         "name": ZONE_MAP[zone]["name"], "at": time.time()}
+    return jsonify({"ok": ok, "zone": zone, "type": ftype,
+                    "name": ZONE_MAP[zone]["name"]})
+
+
+@app.route("/api/judge/release", methods=["POST"])
+def api_judge_release():
+    data = request.get_json(silent=True) or {}
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if _judge_ok(s, data.get("token")):
+            s["token"] = None
+            s["seen"] = 0
+    return jsonify({"ok": True})
+
+
+@app.route("/api/judge/stop", methods=["POST"])
+def api_judge_stop():
+    with JUDGE["lock"]:
+        JUDGE["session"] = None
+    try:
+        eng = _sim_engine()
+        with _ENG_LOCK:
+            eng.clear_fault()
+    except Exception:
+        pass
+    with SIM["lock"]:
+        SIM["p_hist"] = []
+    return jsonify({"ok": True})
+
+
+@app.route("/api/judge/qr.svg")
+def api_judge_qr():
+    if qrcode is None:
+        return jsonify({"ok": False, "error": "服务器未安装 qrcode 依赖"}), 501
+    with JUDGE["lock"]:
+        s = _judge_session()
+        if not s:
+            return jsonify({"ok": False, "error": "尚未开启评委模式"}), 404
+        code = s["code"]
+    url = "%s/judge.html?code=%s" % (_public_base(), code)
+    img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage,
+                      box_size=10, border=2)
+    buf = io.BytesIO()
+    img.save(buf)
+    return Response(buf.getvalue(), mimetype="image/svg+xml",
+                    headers={"Cache-Control": "no-store"})
+
+
+
 @app.route("/api/sim/attribution")
 def api_sim_attribution():
     with SIM["lock"]:

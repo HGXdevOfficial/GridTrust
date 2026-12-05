@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08111b" />
+<title>评委互动 · 电盾明鉴</title>
+<style>
+  :root {
+    --bg: #060b12;
+    --panel: rgba(15, 27, 39, 0.88);
+    --line: rgba(94, 234, 212, 0.18);
+    --text: #e6f1f6;
+    --muted: #8aa0b2;
+    --cyan: #22d3ee;
+    --teal: #2dd4bf;
+    --red: #f87171;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  body {
+    background-image:
+      radial-gradient(60% 40% at 20% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(50% 36% at 90% 8%, rgba(45, 212, 191, 0.10), transparent 70%);
+    padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 38px; height: 38px; display: grid; place-items: center; font-size: 18px;
+    border-radius: 11px; border: 1px solid rgba(34, 211, 238, 0.35);
+    background: linear-gradient(145deg, rgba(34, 211, 238, 0.22), rgba(45, 212, 191, 0.06)); }
+  h1 { margin: 0; font-size: 16px; letter-spacing: 1px; }
+  .sub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .tag { font-size: 11px; color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 999px; padding: 3px 9px; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; backdrop-filter: blur(10px); }
+  .card h2 { margin: 0 0 10px; font-size: 13px; color: var(--cyan); letter-spacing: 0.5px; }
+
+  .status { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted);
+    min-height: 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 10px var(--green); flex: none; }
+  .dot.warn { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+  .dot.bad { background: var(--red); box-shadow: 0 0 10px var(--red); }
+
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .zone { border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 11px;
+    padding: 11px 10px; background: rgba(8, 17, 27, 0.6); color: var(--text);
+    font-size: 13.5px; text-align: left; cursor: pointer; transition: 0.16s; font-family: inherit; }
+  .zone small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 3px; }
+  .zone.active { border-color: rgba(34, 211, 238, 0.75);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.2), rgba(45, 212, 191, 0.08)); }
+
+  .types { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+  .type { border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 9px; padding: 9px 4px;
+    background: rgba(8, 17, 27, 0.6); color: var(--text); font-size: 12px; cursor: pointer;
+    transition: 0.16s; font-family: inherit; line-height: 1.25; }
+  .type b { font-size: 13px; letter-spacing: 0.3px; }
+  .type small { display: block; color: var(--muted); font-size: 9.5px; margin-top: 2px; }
+  .type.active { border-color: rgba(248, 113, 113, 0.8);
+    background: linear-gradient(150deg, rgba(248, 113, 113, 0.24), rgba(248, 113, 113, 0.06)); }
+
+  .submit { width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 15px;
+    font-weight: 700; color: #05141a; cursor: pointer;
+    background: linear-gradient(120deg, #2dd4bf, #22d3ee);
+    box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28); font-family: inherit; }
+  .submit:disabled { opacity: 0.45; box-shadow: none; }
+  .release { width: 100%; margin-top: 9px; border-radius: 11px; padding: 10px;
+    background: transparent; border: 1px solid rgba(148, 163, 184, 0.22); color: var(--muted);
+    font-size: 12px; font-family: inherit; cursor: pointer; }
+
+  .result { font-size: 12.5px; line-height: 1.9; color: var(--muted); }
+  .result b { color: #ecfeff; }
+  .result .bad { color: #fca5a5; }
+  .result .good { color: #6ee7b7; }
+  .empty { color: var(--muted); font-size: 12px; line-height: 1.8; }
+  .hint { color: #64798b; font-size: 11px; line-height: 1.7; margin-top: 10px; }
+  .overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+    background: rgba(4, 9, 14, 0.9); backdrop-filter: blur(6px); z-index: 50; text-align: center; }
+  .overlay .card { max-width: 340px; }
+  .overlay b { display: block; font-size: 15px; margin-bottom: 8px; }
+  .overlay p { color: var(--muted); font-size: 12.5px; line-height: 1.8; margin: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>评委互动</h1>
+        <p class="sub">选择故障类型与区段，提交后电脑端自动识别</p>
+      </div>
+    </div>
+    <span class="tag" id="top-tag">连接中</span>
+  </header>
+
+  <div class="card">
+    <div class="status"><i class="dot warn" id="st-dot"></i><span id="st-text">正在连接电脑端…</span></div>
+  </div>
+
+  <div class="card">
+    <h2>选择故障区段</h2>
+    <div class="zones" id="zones"></div>
+  </div>
+
+  <div class="card">
+    <h2>选择故障类型</h2>
+    <div class="types" id="types"></div>
+  </div>
+
+  <button class="submit" id="btn-submit" disabled>提交故障</button>
+  <button class="release" id="btn-release" hidden>释放控制权</button>
+
+  <div class="card" style="margin-top:12px">
+    <h2>识别结果</h2>
+    <div class="result" id="result"><span class="empty">提交后这里会显示电脑端的识别结果。</span></div>
+    <p class="hint">每位评委提交后，电脑端会同步出现故障电流路径与区段告警。</p>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card">
+    <b id="ov-title">无法进入</b>
+    <p id="ov-text"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var TYPES = [
+    ["AG", "单相接地"], ["BG", "单相接地"], ["CG", "单相接地"],
+    ["AB", "两相短路"], ["AC", "两相短路"], ["BC", "两相短路"],
+    ["ABG", "两相接地"], ["ACG", "两相接地"], ["BCG", "两相接地"],
+    ["ABC", "三相短路"], ["ABCG", "三相接地"]
+  ];
+  var ZONES = [
+    [1, "1 号 · 城区主干"], [2, "2 号 · 工业园区"],
+    [3, "3 号 · 沿海支线"], [4, "4 号 · 山区末端"]
+  ];
+  var params = new URLSearchParams(location.search);
+  var code = params.get("code") || "";
+  var token = sessionStorage.getItem("gm-judge-token") || "";
+  var zone = 0;
+  var type = "";
+  var timer = null;
+  var hbTimer = null;
+  var busy = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function overlay(title, text) {
+    $("ov-title").textContent = title;
+    $("ov-text").textContent = text;
+    $("overlay").hidden = false;
+  }
+
+  function setStatus(text, kind) {
+    $("st-text").textContent = text;
+    $("st-dot").className = "dot" + (kind ? " " + kind : "");
+  }
+
+  function post(url, body) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        j._status = r.status;
+        return j;
+      });
+    });
+  }
+
+  function renderChoices() {
+    $("zones").innerHTML = ZONES.map(function (z) {
+      return '<button class="zone" data-zone="' + z[0] + '">' + z[1] +
+        '<small>' + (z[0] === 1 ? "干线 · 1860 户" : z[0] === 2 ? "工业负荷 · 2420 户" :
+          z[0] === 3 ? "沿海 · 980 户" : "山地 · 640 户") + '</small></button>';
+    }).join("");
+    $("types").innerHTML = TYPES.map(function (t) {
+      return '<button class="type" data-type="' + t[0] + '"><b>' + t[0] +
+        '</b><small>' + t[1] + '</small></button>';
+    }).join("");
+    $("zones").querySelectorAll(".zone").forEach(function (b) {
+      b.addEventListener("click", function () {
+        zone = Number(b.dataset.zone);
+        $("zones").querySelectorAll(".zone").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        refreshSubmit();
+      });
+    });
+    $("types").querySelectorAll(".type").forEach(function (b) {
+      b.addEventListener("click", function () {
+        type = b.dataset.type;
+        $("types").querySelectorAll(".type").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        refreshSubmit();
+      });
+    });
+  }
+
+  function refreshSubmit() {
+    $("btn-submit").disabled = !(token && zone && type && !busy);
+  }
+
+  function claim() {
+    if (!code) {
+      setStatus("请扫描电脑端二维码", "bad");
+      overlay("缺少入口参数", "请让电脑端开启评委模式，再用手机重新扫码。");
+      return;
+    }
+    post("/api/judge/claim", { code: code }).then(function (j) {
+      if (j.ok && j.token) {
+        token = j.token;
+        sessionStorage.setItem("gm-judge-token", token);
+        connected();
+        return;
+      }
+      // 已有 token 时先尝试心跳恢复
+      if (token) {
+        post("/api/judge/heartbeat", { token: token }).then(function (h) {
+          if (h.ok) { connected(); return; }
+          token = "";
+          sessionStorage.removeItem("gm-judge-token");
+          fail(j.error || "已有评委在操作");
+        });
+        return;
+      }
+      fail(j.error || "入口已失效");
+    }).catch(function () {
+      setStatus("网络异常，请重试", "bad");
+    });
+  }
+
+  function fail(msg) {
+    setStatus(msg, "bad");
+    $("top-tag").textContent = "未接入";
+    overlay("暂时无法进入", msg + "。请等待当前评委释放，或让电脑端重新开启评委模式。");
+  }
+
+  function connected() {
+    setStatus("已接入电脑端，请选择故障", "ok");
+    $("top-tag").textContent = "已接入";
+    $("btn-release").hidden = false;
+    refreshSubmit();
+    startHeartbeat();
+    startStatusPoll();
+  }
+
+  function startHeartbeat() {
+    clearInterval(hbTimer);
+    hbTimer = setInterval(function () {
+      if (!token) return;
+      post("/api/judge/heartbeat", { token: token }).then(function (j) {
+        if (!j.ok) {
+          token = "";
+          sessionStorage.removeItem("gm-judge-token");
+          clearInterval(hbTimer);
+          fail("控制权已释放");
+        }
+      }).catch(function () {});
+    }, 20000);
+  }
+
+  function startStatusPoll() {
+    clearInterval(timer);
+    timer = setInterval(function () {
+      fetch("/api/judge/status", { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.active) {
+            setStatus("电脑端已结束评委模式", "warn");
+            $("top-tag").textContent = "已结束";
+            token = "";
+            sessionStorage.removeItem("gm-judge-token");
+          } else if (!j.online && token) {
+            setStatus("控制权已释放", "warn");
+          }
+        }).catch(function () {});
+    }, 4000);
+  }
+
+  function submit() {
+    if (!token || !zone || !type || busy) return;
+    busy = true;
+    refreshSubmit();
+    setStatus("正在提交…", "warn");
+    post("/api/judge/submit", { token: token, zone: zone, type: type, resistance: 0.02 })
+      .then(function (j) {
+        busy = false;
+        refreshSubmit();
+        if (!j.ok) {
+          setStatus(j.error || "提交失败", "bad");
+          if (j._status === 401) {
+            token = "";
+            sessionStorage.removeItem("gm-judge-token");
+          }
+          return;
+        }
+        setStatus("已提交：" + j.type + " · " + j.name, "ok");
+        $("result").innerHTML = "已注入 <b>" + j.type + "</b> · <b>" + j.name +
+          "</b>，等待模型识别…";
+        pollResult(0);
+      }).catch(function () {
+        busy = false;
+        refreshSubmit();
+        setStatus("提交失败，请重试", "bad");
+      });
+  }
+
+  function pollResult(n) {
+    if (n > 10) {
+      $("result").innerHTML = "已提交，模型识别较慢，请查看电脑端。";
+      return;
+    }
+    setTimeout(function () {
+      fetch("/api/sim/state", { cache: "no-store" }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          var f = j.frame || {};
+          var inf = f.infer || {};
+          if (inf.is_fault) {
+            var conf = Math.round((inf.fault_prob || 0) * 1000) / 10;
+            var grade = inf.grade === "green"
+              ? '<span class="good">绿灯 · 可直接采用</span>'
+              : inf.grade === "yellow"
+                ? '<span style="color:#fbbf24">黄灯 · 建议人工复核</span>'
+                : '<span class="bad">红灯 · 建议拦截复核</span>';
+            $("result").innerHTML = "模型判断：<b>" + (inf.pred || "-") + "</b> · <b>" +
+              (inf.zone || "-") + " 号区段</b> · 置信度 <b>" + conf + "%</b>" +
+              "<br>" + grade + "<br><span class=\"good\">三维与地理视图已同步联动</span>";
+            setStatus("识别完成：" + (inf.pred || "-") + " · " + (inf.zone || "-") + " 号", "ok");
+            return;
+          }
+          pollResult(n + 1);
+        }).catch(function () { pollResult(n + 1); });
+    }, 1500);
+  }
+
+  $("btn-submit").addEventListener("click", submit);
+  $("btn-release").addEventListener("click", function () {
+    if (!token) return;
+    post("/api/judge/release", { token: token }).then(function () {
+      token = "";
+      sessionStorage.removeItem("gm-judge-token");
+      clearInterval(hbTimer);
+      clearInterval(timer);
+      $("btn-release").hidden = true;
+      setStatus("已释放控制权，可让下一位评委扫码", "warn");
+      $("top-tag").textContent = "已释放";
+      overlay("已释放控制权", "请将手机交还给工作人员，或等待电脑端结束评委模式。");
+    });
+  });
+
+  renderChoices();
+  claim();
+})();
+</script>
+</body>
+</html>

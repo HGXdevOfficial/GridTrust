@@ -63,6 +63,7 @@
     <button data-view="overview" class="active">总览研判</button>
     <button data-view="scene">三维配电室</button>
     <button data-view="geo">地理态势</button>
+    <button data-view="judge">评委互动</button>
     <button data-view="healthcheck">健康体检</button>
     <button data-view="operations">运维中心</button>
     <button data-view="backtest">历史回测</button>
@@ -350,6 +351,52 @@
         <span><i class="dot red"></i>故障区段</span>
         <span><i class="dot blue"></i>雷暴落雷风险</span>
         <span class="hint inline">拖动旋转 · 滚轮缩放 · 右键平移；区段看板随实时电压刷新</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 评委互动 ==================== -->
+  <section class="view" id="view-judge">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>评委扫码 · 单入口</h2>
+          <span class="tag">仅允许一位评委操作</span>
+        </div>
+        <div class="judge-qr-wrap">
+          <div class="judge-qr">
+            <img id="judge-qr" alt="评委扫码入口" hidden />
+            <div class="judge-qr-empty" id="judge-qr-empty">点击下方「开启评委模式」生成二维码</div>
+          </div>
+          <div class="judge-code">
+            <span>入口码</span>
+            <b id="judge-code">------</b>
+            <small id="judge-url">—</small>
+          </div>
+        </div>
+        <div class="judge-actions">
+          <button class="primary-btn" id="judge-start" type="button">开启评委模式</button>
+          <button class="ghost-btn" id="judge-stop" type="button" disabled>结束并清除故障</button>
+        </div>
+        <p class="hint">仅第一位扫码的评委可进入，其他人会看到「已有评委在操作」。评委提交后电脑端自动注入故障，并联动三维配电室与地理态势。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>评委状态</h2>
+          <span class="tag" id="judge-live-tag">未开启</span>
+        </div>
+        <div class="judge-status">
+          <div><span>连接状态</span><b id="judge-online">—</b></div>
+          <div><span>当前入口码</span><b id="judge-code-2">—</b></div>
+          <div><span>最近提交</span><b id="judge-last">暂无</b></div>
+        </div>
+        <h3>现场流程</h3>
+        <ol class="judge-steps">
+          <li>电脑端开启评委模式，投屏展示二维码。</li>
+          <li>评委用手机扫码，选择故障类型与区段。</li>
+          <li>提交后电脑端自动注入，三维与地理视图同步变红。</li>
+          <li>结束评委模式会清除故障并释放入口，可交给下一位评委。</li>
+        </ol>
       </div>
     </div>
   </section>
