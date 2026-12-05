@@ -768,8 +768,12 @@ def sim_stop():
     if SIM["thread"]:
         SIM["thread"].join(timeout=2)
         SIM["thread"] = None
-    # 停止即复位，避免下次启动带着上次的故障
+    # 停止即复位：清除故障、最后帧与平滑历史，避免页面显示残留告警
     _reset_engine_fault()
+    with SIM["lock"]:
+        SIM["latest"] = None
+        SIM["latest_obs"] = None
+        SIM["p_hist"] = []
     SIM["feishu"]["alarm"] = False
     return True
 
@@ -2203,6 +2207,9 @@ def api_judge_submit():
     if not SIM["running"]:
         _reset_engine_fault()
         sim_start(1)
+        auto_started = True
+    else:
+        auto_started = False
     eng = _sim_engine()
     with _ENG_LOCK:
         ok = eng.inject_fault(zone, ftype, R)
@@ -2212,6 +2219,7 @@ def api_judge_submit():
         s = _judge_session()
         if s:
             s["seen"] = time.time()
+            s["auto"] = bool(s.get("auto")) or auto_started
             s["last"] = {"zone": zone, "type": ftype,
                          "name": ZONE_MAP[zone]["name"], "at": time.time()}
     return jsonify({"ok": ok, "zone": zone, "type": ftype,
@@ -2232,15 +2240,21 @@ def api_judge_release():
 @app.route("/api/judge/stop", methods=["POST"])
 def api_judge_stop():
     with JUDGE["lock"]:
+        s = JUDGE["session"]
+        auto = bool(s and s.get("auto"))
         JUDGE["session"] = None
-    try:
-        eng = _sim_engine()
-        with _ENG_LOCK:
-            eng.clear_fault()
-    except Exception:
-        pass
-    with SIM["lock"]:
-        SIM["p_hist"] = []
+    if auto:
+        # 若仿真由评委提交自动拉起，结束评委模式时一并停止，恢复干净状态
+        sim_stop()
+    else:
+        try:
+            eng = _sim_engine()
+            with _ENG_LOCK:
+                eng.clear_fault()
+        except Exception:
+            pass
+        with SIM["lock"]:
+            SIM["p_hist"] = []
     return jsonify({"ok": True})
 
 

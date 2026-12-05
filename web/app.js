@@ -1854,6 +1854,32 @@ async function liveStart() {
   }
 }
 
+function resetLivePanel() {
+  state.live.latest = null;
+  state.live.alarmActive = false;
+  ["#v-a", "#v-b", "#v-c"].forEach((s) => {
+    const el = $(s);
+    if (el) el.textContent = "--";
+  });
+  const bar = $("#prob-fill");
+  if (bar) { bar.style.width = "0%"; bar.style.background = "var(--ok)"; }
+  const pv = $("#prob-val");
+  if (pv) pv.textContent = "0.0%";
+  const pred = $("#live-pred");
+  if (pred) { pred.textContent = "-"; pred.style.color = ""; }
+  const zone = $("#live-zone-res");
+  if (zone) zone.textContent = "全网正常";
+  const aff = $("#live-affected");
+  if (aff) { aff.textContent = "无"; aff.style.color = "#e6f1f6"; }
+  const grade = $("#live-grade");
+  if (grade) { grade.textContent = "—"; grade.style.color = ""; }
+  $("#live-alert").hidden = true;
+  const attrBox = $("#live-attr");
+  if (attrBox) { attrBox.hidden = true; attrBox.innerHTML = ""; }
+  const cv = $("#live-canvas");
+  if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+}
+
 function liveStop() {
   state.live.running = false;
   if (state.live.pollTimer) { clearInterval(state.live.pollTimer); state.live.pollTimer = null; }
@@ -1862,9 +1888,7 @@ function liveStop() {
   $("#live-stop").disabled = true;
   setLiveStateTag("已停止", "");
   state.live.faultStreak = 0; state.live.normalStreak = 0; state.live.alarmActive = false;
-  $("#live-alert").hidden = true;
-  const attrBox = $("#live-attr");
-  if (attrBox) { attrBox.hidden = true; attrBox.innerHTML = ""; }
+  resetLivePanel();
   const c = $("#scene-container");
   if (c) {
     c.classList.remove("scene-alarm");
@@ -2115,6 +2139,18 @@ async function init() {
   } catch (e) {
     toast("初始化失败：" + e.message);
   }
+  try {
+    const d = await getJSON("/api/sim/state", 5000);
+    if (d && d.running) {
+      state.live.running = true;
+      $("#live-start").disabled = true;
+      $("#live-stop").disabled = false;
+      setLiveStateTag("运行中", "var(--ok)");
+      if (!state.live.pollTimer) state.live.pollTimer = setInterval(livePoll, 1000);
+    } else {
+      resetLivePanel();
+    }
+  } catch (e) { /* 忽略仿真状态读取失败 */ }
 }
 
 init();
