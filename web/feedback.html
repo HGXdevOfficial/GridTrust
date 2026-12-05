@@ -54,9 +54,14 @@
     background: linear-gradient(150deg, rgba(248, 113, 113, 0.24), rgba(248, 113, 113, 0.06)); }
   .field { margin-top: 12px; }
   .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-  .field input { width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 13px;
+  .field input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 13px;
     border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(8, 17, 27, 0.8);
     color: var(--text); outline: none; font-family: inherit; }
+  .field input[type="file"] { width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 12px;
+    border: 1px dashed rgba(34, 211, 238, 0.35); background: rgba(8, 17, 27, 0.65);
+    color: var(--muted); font-family: inherit; }
+  #photo-preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px;
+    margin-top: 10px; border: 1px solid var(--line); }
   .submit { width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 15px;
     font-weight: 700; color: #05141a; cursor: pointer; font-family: inherit;
     background: linear-gradient(120deg, #2dd4bf, #22d3ee);
@@ -111,6 +116,13 @@
     </div>
 
     <div class="field">
+      <label>现场照片（选填）</label>
+      <input id="photo" type="file" accept="image/*" capture="environment" />
+      <img id="photo-preview" hidden alt="现场照片预览" />
+      <p class="hint" id="photo-name"></p>
+    </div>
+
+    <div class="field">
       <label>反馈人（选填）</label>
       <input id="actor" type="text" maxlength="40" placeholder="姓名 / 工号 / 单位" />
     </div>
@@ -151,6 +163,7 @@
   var verdict = act === "confirm" ? "confirm" : act === "misreport" ? "misreport" : "";
   var zone = 0, type = "";
   var order = null;
+  var photoData = "";
 
   var $ = function (id) { return document.getElementById(id); };
 
@@ -236,7 +249,8 @@
         order_no: wo, action: verdict,
         corrected_zone: verdict === "misreport" ? zone : null,
         corrected_type: verdict === "misreport" ? type : "",
-        actor: $("actor").value.trim()
+        actor: $("actor").value.trim(),
+        photo: photoData
       })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) throw new Error(j.error || "提交失败");
@@ -254,6 +268,31 @@
       $("error").hidden = false;
       $("error-text").textContent = e.message || "提交失败，请重试。";
     });
+  }
+
+  function readPhoto(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 1280, w = img.width, h = img.height;
+        if (w > max || h > max) { var k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+        var cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(img, 0, 0, w, h);
+        photoData = cv.toDataURL("image/jpeg", 0.75);
+        $("photo-preview").src = photoData;
+        $("photo-preview").hidden = false;
+        $("photo-name").textContent = file.name + " · 已压缩，提交时一并上传";
+      };
+      img.onerror = function () {
+        photoData = "";
+        $("photo-name").textContent = "无法读取该图片，请换一张 JPG / PNG。";
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   }
 
   function repair() {
@@ -279,6 +318,7 @@
   $("c-wrong").addEventListener("click", function () { choose("misreport"); });
   $("btn-submit").addEventListener("click", submit);
   $("btn-repair").addEventListener("click", repair);
+  $("photo").addEventListener("change", function (e) { readPhoto(e.target.files[0]); });
   renderChoices();
   load();
 })();

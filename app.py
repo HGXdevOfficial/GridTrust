@@ -36,6 +36,7 @@ SECRETS_FILE = os.path.join(CONFIG, "secrets.json")
 SETTINGS_FILE = os.path.join(CONFIG, "settings.json")
 REVIEW_FILE = os.path.join(CONFIG, "reviews.jsonl")
 WO_FEEDBACK_FILE = os.path.join(CONFIG, "wo_feedback.jsonl")
+FEEDBACK_PHOTO_DIR = os.path.join(CONFIG, "feedback_photos")
 MODEL_VERSION = "catboost-type+hgb-zone v1.0"
 DATA_VERSION = "IEEE-13 faulty_3ph v1.0"
 
@@ -2354,6 +2355,32 @@ def api_sim_workorder_current():
                     "data": wo.get("data")})
 
 
+def _save_feedback_photo(data_url):
+    """保存反馈页上传的压缩图片，返回文件名；无图片返回 None。"""
+    if not data_url or not isinstance(data_url, str):
+        return None
+    if not data_url.startswith("data:image/") or "," not in data_url:
+        return None
+    head, b64 = data_url.split(",", 1)
+    if len(b64) > 4 * 1024 * 1024:
+        raise ValueError("照片过大，请压缩后重试")
+    try:
+        raw = base64.b64decode(b64)
+    except Exception:
+        raise ValueError("照片格式不正确")
+    if not raw or len(raw) > 3 * 1024 * 1024:
+        raise ValueError("照片过大，请压缩后重试")
+    ext = ".png" if "image/png" in head else ".jpg"
+    try:
+        os.makedirs(FEEDBACK_PHOTO_DIR, exist_ok=True)
+        name = "%d-%s%s" % (int(time.time()), os.urandom(4).hex(), ext)
+        with open(os.path.join(FEEDBACK_PHOTO_DIR, name), "wb") as f:
+            f.write(raw)
+    except Exception:
+        raise ValueError("照片保存失败")
+    return name
+
+
 @app.route("/api/sim/workorder/feedback", methods=["POST"])
 def api_sim_workorder_feedback():
     data = request.get_json(silent=True) or {}
@@ -2380,12 +2407,16 @@ def api_sim_workorder_feedback():
     wo = SIM.get("wo") or {}
     order = wo.get("data") or {}
     case = order.get("case") or {}
+    try:
+        photo = _save_feedback_photo(data.get("photo"))
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
     rec = {"ts": now_str(), "order_no": no or wo.get("order_no"), "action": action,
            "zone": case.get("zone"), "zone_name": case.get("zone_name"),
            "pred": case.get("pred"), "grade": case.get("grade"),
            "corrected_zone": cz,
            "corrected_zone_name": ZONE_MAP[cz]["name"] if cz in ZONE_MAP else None,
-           "corrected_type": ct or None,
+           "corrected_type": ct or None, "photo": photo,
            "source": "feishu_link", "actor": (data.get("actor") or "现场人员")}
     try:
         os.makedirs(CONFIG, exist_ok=True)
@@ -2417,6 +2448,15 @@ def api_sim_workorder_feedback_list():
         except Exception:
             pass
     return jsonify({"items": items[-60:][::-1], "stats": _feedback_stats()})
+
+
+@app.route("/api/sim/workorder/photo/<name>")
+def api_sim_workorder_photo(name):
+    if os.path.basename(name) != name or not name.lower().endswith((".jpg", ".png")):
+        abort(404)
+    if not os.path.exists(os.path.join(FEEDBACK_PHOTO_DIR, name)):
+        abort(404)
+    return send_from_directory(FEEDBACK_PHOTO_DIR, name, max_age=3600)
 
 
 @app.route("/api/sim/workorder/repair", methods=["POST"])

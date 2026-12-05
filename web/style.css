@@ -1712,5 +1712,18 @@ input[type="range"] { accent-color: var(--accent); }
   line-height: 2;
 }
 
+/* 运维中心 · 现场反馈照片 */
+.wo-photo {
+  float: right;
+  width: 64px;
+  height: 48px;
+  margin-left: 10px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.wo-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
 
 

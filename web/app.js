@@ -1265,7 +1265,10 @@ async function loadWoFeedback() {
       : ok
         ? `${x.zone} 号 · ${x.pred || "-"}`
         : `模型 ${x.zone} 号/${x.pred || "-"} → 纠正 ${x.corrected_zone || "?"} 号${x.corrected_type ? " / " + x.corrected_type : ""}`;
-    return `<div class="review-record"><b style="color:${color}">${label} · 工单 ${esc(x.order_no || "-")}</b><span>${esc(x.ts)} · ${esc(x.actor || "现场人员")} · ${esc(detail)}</span></div>`;
+    const photo = x.photo
+      ? `<a class="wo-photo" href="/api/sim/workorder/photo/${encodeURIComponent(x.photo)}" target="_blank" rel="noopener"><img src="/api/sim/workorder/photo/${encodeURIComponent(x.photo)}" alt="现场照片" /></a>`
+      : "";
+    return `<div class="review-record">${photo}<b style="color:${color}">${label} · 工单 ${esc(x.order_no || "-")}</b><span>${esc(x.ts)} · ${esc(x.actor || "现场人员")} · ${esc(detail)}</span></div>`;
   }).join("") : '<div class="placeholder">暂无现场反馈</div>';
 }
 
