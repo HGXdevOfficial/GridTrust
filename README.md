@@ -21,10 +21,11 @@
 | 地理态势 | 卫星底图 + 逐像素反推高程的三维地形，区段看板实时显示电压、状态、故障类型与电压跌落；叠加轻量雷暴效果 |
 | 可信证据 | 三域（时域 / 频域 / 小波）投票、Top3 概率、证据归因、相似案例 |
 | 健康体检 | 上传 CSV 批量推理，统计缺失、异常与风险分布，输出逐行风险清单 |
-| 运维中心 | 告警归并、人工复核闭环、工单生成、复核记录与资产导出 |
+| 运维中心 | 告警归并、人工复核闭环、飞书工单反馈（确认 / 纠正 / 现场照片 / 确认修复）、复核记录与资产导出 |
+| 评委互动 | 电脑端生成二维码，单入口只允许一位评委扫码；手机选择区段与故障类型提交，自动注入并联动三维与地理视图 |
 | 历史回测 | 按时间轴回放测试样本，实时刷新可信度、分级与拦截情况 |
 | 智能处置建议 | 调用 DeepSeek 生成结构化处置方案；网络异常时自动降级为本地模板并标注 |
-| 飞书机器人 | 故障时推送告警卡片与工单链接，支持回写与反馈统计 |
+| 飞书机器人 | 故障时推送告警卡片；卡片按钮跳转手机反馈页，提交后回写运维中心并支持一键确认修复 |
 | 明暗主题 / 登录页 | 深色与日间两套主题；独立登录页与进场动画 |
 
 主要能力：
@@ -39,7 +40,7 @@
 
 | 层 | 技术 |
 |---|---|
-| 后端 | Python + Flask（单文件 `app.py`，约 2200 行，40+ REST 接口） |
+| 后端 | Python + Flask（单文件 `app.py`，约 2500 行，50+ REST 接口） |
 | 故障类型模型 | CatBoost（11 类，`data/processed/model_cat_type.cbm`） |
 | 区段模型 | scikit-learn HistGradientBoosting（4 类，`model_hgb_zone.joblib`） |
 | 前置检测器 | 二分类模型（正常 / 故障，`model_detector.joblib`） |
@@ -51,6 +52,7 @@
 | 图表 | 纯 SVG / Canvas 自绘 |
 | 大模型 | DeepSeek（可配置 Key）+ 本地模板兜底 |
 | 消息 | 飞书自定义机器人（可配置 Webhook 与签名密钥） |
+| 二维码 | Python `qrcode`，服务端生成 SVG，用于评委单入口扫码 |
 | 审计 | JSONL 追加日志，零数据库依赖 |
 
 ---
@@ -66,7 +68,8 @@ GridModel/
 │  ├─ secrets.json            DeepSeek Key、飞书 Webhook（不提交）
 │  ├─ audit.jsonl             审计日志
 │  ├─ reviews.jsonl           人工复核记录
-│  └─ wo_feedback.jsonl       工单反馈记录
+│  ├─ wo_feedback.jsonl       工单反馈记录（含纠正区段/类型、照片文件名）
+│  └─ feedback_photos/        现场反馈照片
 ├─ data/processed/            特征数据、模型、校准与评估结果
 │  ├─ model_cat_type.cbm      故障类型模型
 │  ├─ model_hgb_zone.joblib   区段模型
@@ -86,6 +89,8 @@ GridModel/
 │  ├─ app.js                  状态管理、接口调用、视图切换
 │  ├─ scene3d.js              三维配电室与故障电流路径
 │  ├─ geo3d.js                GIS 卫星地形、区段看板、雷暴叠加
+│  ├─ judge.html              评委扫码手机页（单入口控制）
+│  ├─ feedback.html           工单反馈手机页（确认/纠正/照片/确认修复）
 │  ├─ assets/terrain_satellite.jpg  卫星底图
 │  └─ vendor/three/           Three.js 本地文件
 ├─ docs/
@@ -111,13 +116,15 @@ GridModel/
 ### 方式二：命令行
 
 ```bash
-python -m pip install flask numpy pandas catboost scikit-learn joblib
+python -m pip install flask numpy pandas catboost scikit-learn joblib qrcode
 python app.py
 ```
 
 启动后访问：<http://127.0.0.1:8000>
 
 登录账号：`admin` / `admin`
+
+线上演示：<http://114.55.64.27/>（账号同上）
 
 > 首次启动需要加载模型并计算测试集指标，约 5–10 秒。
 
@@ -150,7 +157,7 @@ python -m pip install opendssdirect.py scipy PyWavelets
 1. 环境变量 `FEISHU_WEBHOOK`、`FEISHU_WEBHOOK_SECRET`
 2. `config/secrets.json` 中的 `feishu_webhook`、`feishu_secret`
 
-卡片中的工单链接基于 `PUBLIC_BASE_URL`（默认 `http://127.0.0.1:8000`）。若需让手机或评委访问，请改为公网地址或内网可达地址。
+卡片中的工单链接基于 `PUBLIC_BASE_URL`（默认 `http://127.0.0.1:8000`）。若需让手机或评委访问，请改为公网地址或内网可达地址。反馈页为 `{PUBLIC_BASE_URL}/feedback.html?wo=工单号`，评委入口为 `{PUBLIC_BASE_URL}/judge.html?code=入口码`。
 
 安全约束：Key 与 Webhook 不会写入日志、不会返回前端，页面仅显示掩码。
 
@@ -163,7 +170,10 @@ python -m pip install opendssdirect.py scipy PyWavelets
 3. 查看实时推理：三相波形、故障概率、类型、区段、受影响区段
 4. 页面自动切到「三维配电室」：故障设备标红，出现故障电流路径流光
 5. 切到「地理态势」：故障区段看板变红，受影响区段变橙，并画出电流路径
-6. 点击 **清除故障**，三维与 GIS 恢复绿色常驻态；也可点击 **停止仿真**
+6. 打开「评委互动」→ **开启评委模式**，投屏二维码；第一位评委扫码后可选择区段与故障类型提交，第二台手机会被拒绝
+7. 飞书收到告警卡片，点「确认派单 / 标记误报」进入手机反馈页；判定错误时选区段与类型，可附现场照片后提交
+8. 回到「运维中心 → 现场反馈」查看记录；评委在反馈页点 **确认修复**，故障立即清除
+9. 也可在控制台点击 **清除故障**，三维与 GIS 恢复绿色常驻态；点击 **停止仿真** 完全复位
 
 ---
 
@@ -177,8 +187,9 @@ python -m pip install opendssdirect.py scipy PyWavelets
 | 校准 | 类型温度 T=0.6042，校准后 ECE 约 **4.13%**（验证集） |
 | 分级阈值 | 绿灯 ≥ 0.9993（校准后置信度），红灯 ≤ 0.5646（原始置信度） |
 | 绿灯 | 测试集占比 35.83%，准确率 **100%** |
-| 红灯 | 测试集占比 14.79%，捕获 **57.97%** 的错误预测 |
+| 红灯 | 测试集占比 14.79%，捕获 **57.97%**（40/69）的错误预测 |
 | 前置检测器 | 正常 / 故障二分类，推荐阈值见 `data/processed/detector_meta.json` |
+| 测试集 | 480 条，4 个区段均衡分布 |
 
 > 指标随所加载模型与测试集在启动时重新计算，页面「总览研判」与 `GET /api/overview` 的数值为准。
 
@@ -226,8 +237,24 @@ python -m pip install opendssdirect.py scipy PyWavelets
 | GET | `/api/sim/attribution` | 当前帧特征归因 |
 | GET | `/api/sim/workorder` | 当前实时工单 |
 | GET | `/api/sim/workorder/current` | 当前工单快照 |
-| POST | `/api/sim/workorder/feedback` | 工单反馈回写 |
+| POST | `/api/sim/workorder/feedback` | 工单反馈回写（支持纠正区段/类型与照片） |
+| GET | `/api/sim/workorder/feedback/list` | 现场反馈记录与统计 |
 | GET | `/api/sim/workorder/feedback/stats` | 反馈统计 |
+| GET | `/api/sim/workorder/photo/<name>` | 现场反馈照片 |
+| POST | `/api/sim/workorder/repair` | 确认修复，直接清除当前故障 |
+
+### 评委互动
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | `/api/judge/start` | 开启评委模式，返回入口码与访问地址 |
+| GET | `/api/judge/status` | 当前会话、连接状态与最近提交 |
+| POST | `/api/judge/claim` | 扫码接管控制权（仅第一位成功） |
+| POST | `/api/judge/heartbeat` | 控制权心跳，空闲 180 秒自动释放 |
+| POST | `/api/judge/submit` | 评委提交故障区段与类型，自动注入 |
+| POST | `/api/judge/release` | 主动释放控制权 |
+| POST | `/api/judge/stop` | 结束评委模式并复位 |
+| GET | `/api/judge/qr.svg` | 当前入口二维码（SVG） |
 
 ### 飞书
 
@@ -251,6 +278,7 @@ python -m pip install opendssdirect.py scipy PyWavelets
 - **旁路只读**：本系统不直接控制一次设备。红灯语义是「拦截、先复核」，不是「自动跳闸」。
 - **示意场景**：三维配电室与 GIS 地理态势均为方法演示场景，设备与实际接线不必一致。
 - **卫星底图**：`web/assets/terrain_satellite.jpg` 为 AI 生成的示意遥感图，地形高程由图像亮度与植被指数反推，仅用于展示「地形 + 电网 + 故障」的空间关系。
+- **扫码入口**：评委页凭 6 位入口码接管，同一时间只允许一位评委操作；反馈页凭工单号访问，仅能提交反馈与确认修复。
 - **鉴权**：当前登录为前端演示级（`localStorage` / `sessionStorage` 标记），生产环境需替换为后端鉴权与会话管理。
 - **数据**：模型训练与测试数据来自 OpenDSS 仿真与公开配网数据，指标为演示口径，不代表现场实测。
 
