@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#08111b" />
+<title>工单反馈 · 电盾明鉴</title>
+<style>
+  :root {
+    --bg: #060b12; --panel: rgba(15, 27, 39, 0.9); --line: rgba(94, 234, 212, 0.18);
+    --text: #e6f1f6; --muted: #8aa0b2; --cyan: #22d3ee; --red: #f87171; --green: #34d399;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  body { padding: 18px 16px calc(26px + env(safe-area-inset-bottom));
+    background-image:
+      radial-gradient(60% 40% at 20% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(50% 36% at 90% 8%, rgba(45, 212, 191, 0.10), transparent 70%); }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .logo { width: 38px; height: 38px; display: grid; place-items: center; font-size: 18px;
+    border-radius: 11px; border: 1px solid rgba(34, 211, 238, 0.35);
+    background: linear-gradient(145deg, rgba(34, 211, 238, 0.22), rgba(45, 212, 191, 0.06)); }
+  h1 { margin: 0; font-size: 16px; letter-spacing: 1px; }
+  .sub { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px; backdrop-filter: blur(10px); }
+  .card h2 { margin: 0 0 10px; font-size: 13px; color: var(--cyan); letter-spacing: 0.5px; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 8px 10px; font-size: 12.5px; }
+  .kv span { color: var(--muted); }
+  .kv b { color: #ecfeff; font-weight: 600; word-break: break-all; }
+  .grade { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice { border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 12px; padding: 14px 10px;
+    background: rgba(8, 17, 27, 0.6); color: var(--text); font-family: inherit; font-size: 14px;
+    cursor: pointer; transition: 0.16s; }
+  .choice small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--muted); }
+  .choice.active { border-color: rgba(34, 211, 238, 0.8);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.2), rgba(45, 212, 191, 0.08)); }
+  .zones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .zone { border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 10px; padding: 10px;
+    background: rgba(8, 17, 27, 0.6); color: var(--text); font-size: 13px;
+    font-family: inherit; cursor: pointer; }
+  .zone.active { border-color: rgba(34, 211, 238, 0.75);
+    background: linear-gradient(150deg, rgba(34, 211, 238, 0.2), rgba(45, 212, 191, 0.08)); }
+  .types { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+  .type { border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 9px; padding: 9px 4px;
+    background: rgba(8, 17, 27, 0.6); color: var(--text); font-size: 12px;
+    font-family: inherit; cursor: pointer; line-height: 1.25; }
+  .type b { font-size: 13px; }
+  .type small { display: block; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .type.active { border-color: rgba(248, 113, 113, 0.8);
+    background: linear-gradient(150deg, rgba(248, 113, 113, 0.24), rgba(248, 113, 113, 0.06)); }
+  .field { margin-top: 12px; }
+  .field label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+  .field input { width: 100%; padding: 10px 12px; border-radius: 9px; font-size: 13px;
+    border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(8, 17, 27, 0.8);
+    color: var(--text); outline: none; font-family: inherit; }
+  .submit { width: 100%; border: 0; border-radius: 12px; padding: 14px; font-size: 15px;
+    font-weight: 700; color: #05141a; cursor: pointer; font-family: inherit;
+    background: linear-gradient(120deg, #2dd4bf, #22d3ee);
+    box-shadow: 0 10px 24px rgba(34, 211, 238, 0.28); }
+  .submit:disabled { opacity: 0.45; box-shadow: none; }
+  .hint { color: #64798b; font-size: 11px; line-height: 1.7; margin-top: 10px; }
+  .done { text-align: center; padding: 30px 14px; }
+  .done b { display: block; font-size: 17px; margin-bottom: 8px; color: #6ee7b7; }
+  .done p { color: var(--muted); font-size: 12.5px; line-height: 1.9; margin: 0; }
+  .warn { color: #fca5a5; font-size: 12.5px; line-height: 1.9; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">⚡</div>
+    <div>
+      <h1>工单反馈</h1>
+      <p class="sub">电盾明鉴 · 现场处置结果回写</p>
+    </div>
+  </header>
+
+  <div class="card" id="loading">
+    <div class="kv"><span>状态</span><b>正在读取工单…</b></div>
+  </div>
+
+  <div class="card" id="order-card" hidden>
+    <h2>故障工单</h2>
+    <div class="kv">
+      <span>工单号</span><b id="o-no">—</b>
+      <span>模型判断</span><b id="o-pred">—</b>
+      <span>定位区段</span><b id="o-zone">—</b>
+      <span>故障概率</span><b id="o-prob">—</b>
+      <span>可信等级</span><b id="o-grade">—</b>
+      <span>生成时间</span><b id="o-time">—</b>
+    </div>
+  </div>
+
+  <div class="card" id="form-card" hidden>
+    <h2>这次判断是否正确？</h2>
+    <div class="choices">
+      <button class="choice" id="c-right" type="button">正确<small>现场确认是同一故障</small></button>
+      <button class="choice" id="c-wrong" type="button">不正确<small>类型或区段判断有误</small></button>
+    </div>
+
+    <div id="correction" hidden>
+      <h2 style="margin-top:16px">纠正为哪个区段？</h2>
+      <div class="zones" id="zones"></div>
+      <h2 style="margin-top:16px">纠正为哪种故障？</h2>
+      <div class="types" id="types"></div>
+    </div>
+
+    <div class="field">
+      <label>反馈人（选填）</label>
+      <input id="actor" type="text" maxlength="40" placeholder="姓名 / 工号 / 单位" />
+    </div>
+
+    <div class="field">
+      <button class="submit" id="btn-submit" type="button" disabled>提交反馈</button>
+    </div>
+    <p class="hint">提交后结果会汇总到电脑端「运维中心 · 现场反馈」，用于统计模型误差与后续迭代。</p>
+  </div>
+
+  <div class="card" id="success" hidden>
+    <div class="done">
+      <b>反馈已提交</b>
+      <p id="success-text"></p>
+    </div>
+  </div>
+
+  <div class="card" id="error" hidden>
+    <div class="warn" id="error-text"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var TYPES = [
+    ["AG", "单相接地"], ["BG", "单相接地"], ["CG", "单相接地"],
+    ["AB", "两相短路"], ["AC", "两相短路"], ["BC", "两相短路"],
+    ["ABG", "两相接地"], ["ACG", "两相接地"], ["BCG", "两相接地"],
+    ["ABC", "三相短路"], ["ABCG", "三相接地"]
+  ];
+  var ZONES = [[1, "城区主干"], [2, "工业园区"], [3, "沿海支线"], [4, "山区末端"]];
+  var p = new URLSearchParams(location.search);
+  var wo = p.get("wo") || "";
+  var act = (p.get("act") || "").toLowerCase();
+  var verdict = act === "confirm" ? "confirm" : act === "misreport" ? "misreport" : "";
+  var zone = 0, type = "";
+  var order = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fail(msg) {
+    $("loading").hidden = true;
+    $("form-card").hidden = true;
+    $("error").hidden = false;
+    $("error-text").textContent = msg;
+  }
+
+  function renderChoices() {
+    $("zones").innerHTML = ZONES.map(function (z) {
+      return '<button class="zone" data-zone="' + z[0] + '">' + z[0] + " 号 · " + z[1] + "</button>";
+    }).join("");
+    $("types").innerHTML = TYPES.map(function (t) {
+      return '<button class="type" data-type="' + t[0] + '"><b>' + t[0] + "</b><small>" + t[1] + "</small></button>";
+    }).join("");
+    $("zones").querySelectorAll(".zone").forEach(function (b) {
+      b.addEventListener("click", function () {
+        zone = Number(b.dataset.zone);
+        $("zones").querySelectorAll(".zone").forEach(function (x) { x.classList.toggle("active", x === b); });
+        refresh();
+      });
+    });
+    $("types").querySelectorAll(".type").forEach(function (b) {
+      b.addEventListener("click", function () {
+        type = b.dataset.type;
+        $("types").querySelectorAll(".type").forEach(function (x) { x.classList.toggle("active", x === b); });
+        refresh();
+      });
+    });
+  }
+
+  function refresh() {
+    var need = verdict === "confirm" || (verdict === "misreport" && zone && type);
+    $("btn-submit").disabled = !need;
+    $("correction").hidden = verdict !== "misreport";
+  }
+
+  function choose(v) {
+    verdict = v;
+    $("c-right").classList.toggle("active", v === "confirm");
+    $("c-wrong").classList.toggle("active", v === "misreport");
+    refresh();
+  }
+
+  function load() {
+    if (!wo) { fail("缺少工单号，请重新点击飞书卡片中的按钮。"); return; }
+    fetch("/api/sim/workorder/current?no=" + encodeURIComponent(wo), { cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { j._status = r.status; return j; }); })
+      .then(function (j) {
+        if (!j.ok) {
+          fail(j.error || "工单不存在或已失效，请重新触发一次告警。");
+          return;
+        }
+        order = j.data || {};
+        var c = order.case || {};
+        $("o-no").textContent = j.order_no || wo;
+        $("o-pred").textContent = c.pred || "—";
+        $("o-zone").textContent = (c.zone || "—") + " 号 · " + (c.zone_name || "");
+        $("o-prob").textContent = Math.round((c.fault_prob || 0) * 1000) / 10 + "%";
+        $("o-grade").textContent = c.grade_cn || c.grade || "—";
+        $("o-time").textContent = j.created_at || "—";
+        $("loading").hidden = true;
+        $("order-card").hidden = false;
+        $("form-card").hidden = false;
+        if (act === "confirm") choose("confirm");
+        if (act === "misreport") choose("misreport");
+        refresh();
+      })
+      .catch(function () { fail("网络异常，无法读取工单。"); });
+  }
+
+  function submit() {
+    if (!verdict) return;
+    if (verdict === "misreport" && (!zone || !type)) return;
+    $("btn-submit").disabled = true;
+    $("btn-submit").textContent = "提交中…";
+    fetch("/api/sim/workorder/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        order_no: wo, action: verdict,
+        corrected_zone: verdict === "misreport" ? zone : null,
+        corrected_type: verdict === "misreport" ? type : "",
+        actor: $("actor").value.trim()
+      })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || "提交失败");
+      var c = (order && order.case) || {};
+      $("form-card").hidden = true;
+      $("success").hidden = false;
+      $("success-text").textContent = verdict === "confirm"
+        ? "已确认模型判断正确 · " + (c.zone || "") + " 号 " + (c.pred || "") + "，电脑端运维中心已记录。"
+        : "已记录纠正结果：模型判断 " + (c.zone || "?") + " 号/" + (c.pred || "?") +
+          " → 实际 " + zone + " 号/" + type + "，电脑端运维中心已更新。";
+    }).catch(function (e) {
+      $("btn-submit").disabled = false;
+      $("btn-submit").textContent = "提交反馈";
+      $("error").hidden = false;
+      $("error-text").textContent = e.message || "提交失败，请重试。";
+    });
+  }
+
+  $("c-right").addEventListener("click", function () { choose("confirm"); });
+  $("c-wrong").addEventListener("click", function () { choose("misreport"); });
+  $("btn-submit").addEventListener("click", submit);
+  renderChoices();
+  load();
+})();
+</script>
+</body>
+</html>

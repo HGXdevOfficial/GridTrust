@@ -561,14 +561,20 @@ SIM_WINDOW = 6       # 平滑窗口（帧）
 SIM_SMOOTH_THR = 0.95  # 平滑后概率阈值（区分健康噪声与真实故障）
 SIM_INTERVAL = 0.8  # 秒/帧
 _ENG_LOCK = threading.Lock()  # 保护 OpenDSS 引擎不被多线程并发操作（COM 对象非线程安全）
+_ENG_INIT_LOCK = threading.Lock()  # 保证引擎只编译一次，避免启动与注入并发编译
 
 
 def _sim_engine():
-    if SIM["engine"] is None:
-        from sim_engine import SimEngine
-        SIM["engine"] = SimEngine()
-        SIM["engine"].compile()
-    return SIM["engine"]
+    eng = SIM["engine"]
+    if eng is None:
+        with _ENG_INIT_LOCK:
+            eng = SIM["engine"]
+            if eng is None:
+                from sim_engine import SimEngine
+                eng = SimEngine()
+                eng.compile()
+                SIM["engine"] = eng
+    return eng
 
 
 def infer_sim(obs, p_hist=None):
@@ -750,6 +756,7 @@ def sim_start(measloc=1):
         return False
     # 每次启动都从干净状态开始：清除上一次遗留故障与旧帧，避免未注入就误报
     _reset_engine_fault()
+    _sim_engine()  # 同步编译，避免启动线程与注入请求并发编译同一引擎
     SIM["measloc"] = int(measloc)
     with SIM["lock"]:
         SIM["latest"] = None
@@ -837,7 +844,7 @@ def build_feishu_card(order, base_url):
     grade = c.get("grade") or "yellow"
     template = {"red": "red", "yellow": "orange", "green": "green"}.get(grade, "grey")
     no = order["order_no"]
-    link = lambda act: f"{base_url}/?wo={no}&act={act}"
+    link = lambda act: f"{base_url}/feedback.html?wo={no}&act={act}"
     attrs = order.get("attribution") or []
     attr_lines = "\n".join(
         f"{i+1}. {a['feature']}  {a['delta'] * 100:+.1f} pt"
@@ -2352,13 +2359,33 @@ def api_sim_workorder_feedback():
     action = (data.get("action") or "").strip()
     if action not in ("confirm", "misreport"):
         return jsonify({"ok": False, "error": "action 必须是 confirm 或 misreport"}), 400
+    cz = data.get("corrected_zone")
+    ct = (data.get("corrected_type") or "").strip().upper()
+    if action == "misreport":
+        if cz not in (None, ""):
+            try:
+                cz = int(cz)
+            except (TypeError, ValueError):
+                return jsonify({"ok": False, "error": "区段不合法"}), 400
+            if cz not in ZONE_MAP:
+                return jsonify({"ok": False, "error": "区段不合法"}), 400
+        else:
+            cz = None
+        if ct and ct not in TYPE_INFO:
+            return jsonify({"ok": False, "error": "故障类型不合法"}), 400
+    else:
+        cz, ct = None, ""
     no = (data.get("order_no") or "").strip()
     wo = SIM.get("wo") or {}
     order = wo.get("data") or {}
     case = order.get("case") or {}
     rec = {"ts": now_str(), "order_no": no or wo.get("order_no"), "action": action,
-           "zone": case.get("zone"), "pred": case.get("pred"), "grade": case.get("grade"),
-           "source": "feishu_link", "actor": (data.get("actor") or "值班员")}
+           "zone": case.get("zone"), "zone_name": case.get("zone_name"),
+           "pred": case.get("pred"), "grade": case.get("grade"),
+           "corrected_zone": cz,
+           "corrected_zone_name": ZONE_MAP[cz]["name"] if cz in ZONE_MAP else None,
+           "corrected_type": ct or None,
+           "source": "feishu_link", "actor": (data.get("actor") or "现场人员")}
     try:
         os.makedirs(CONFIG, exist_ok=True)
         with open(WO_FEEDBACK_FILE, "a", encoding="utf-8") as f:
@@ -2371,6 +2398,24 @@ def api_sim_workorder_feedback():
     audit("workorder_feedback", rec)
     return jsonify({"ok": True, "status": wo.get("status"), "record": rec,
                     "stats": _feedback_stats()})
+
+
+@app.route("/api/sim/workorder/feedback/list")
+def api_sim_workorder_feedback_list():
+    items = []
+    if os.path.exists(WO_FEEDBACK_FILE):
+        try:
+            with open(WO_FEEDBACK_FILE, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if line:
+                        try:
+                            items.append(json.loads(line))
+                        except Exception:
+                            pass
+        except Exception:
+            pass
+    return jsonify({"items": items[-60:][::-1], "stats": _feedback_stats()})
 
 
 @app.route("/api/sim/workorder/feedback/stats")

@@ -1243,7 +1243,24 @@ async function runHealthcheck() {
 
 /* ============================================================ 告警归并与人工复核 */
 async function loadOperations() {
-  await Promise.all([loadIncidents(), loadReviews()]);
+  await Promise.all([loadIncidents(), loadReviews(), loadWoFeedback()]);
+}
+
+async function loadWoFeedback() {
+  const data = await getJSON("/api/sim/workorder/feedback/list");
+  const s = data.stats || {};
+  $("#wo-feedback-stats").innerHTML = metricCards([
+    ["累计反馈", s.total || 0],
+    ["确认正确", s.confirm || 0, "#6ee7b7"],
+    ["判定错误", s.misreport || 0, "#fca5a5"],
+  ]);
+  $("#wo-feedback-list").innerHTML = data.items.length ? data.items.map((x) => {
+    const ok = x.action === "confirm";
+    const detail = ok
+      ? `${x.zone} 号 · ${x.pred || "-"}`
+      : `模型 ${x.zone} 号/${x.pred || "-"} → 纠正 ${x.corrected_zone || "?"} 号${x.corrected_type ? " / " + x.corrected_type : ""}`;
+    return `<div class="review-record"><b style="color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? "确认派单" : "标记误报"} · 工单 ${esc(x.order_no || "-")}</b><span>${esc(x.ts)} · ${esc(x.actor || "现场人员")} · ${esc(detail)}</span></div>`;
+  }).join("") : '<div class="placeholder">暂无现场反馈</div>';
 }
 
 async function loadIncidents() {
@@ -1597,8 +1614,9 @@ function bindEvents() {
 
   $("#btn-healthcheck").addEventListener("click", runHealthcheck);
   $("#btn-incidents-refresh").addEventListener("click", () =>
-    loadIncidents().then(() => toast("事件列表已刷新")).catch((e) => toast(e.message))
-  );
+    loadOperations().catch((e) => toast("刷新失败：" + e.message)));
+  $("#wo-feedback-refresh").addEventListener("click", () =>
+    loadWoFeedback().then(() => toast("现场反馈已刷新")).catch((e) => toast(e.message)));
   // 事件委托：整行可点（含行内按钮），不再依赖逐个按钮绑定；tbody 不重建，绑定一次即可
   const incidentBody = $("#incident-body");
   const pickReviewRow = (e) => {
